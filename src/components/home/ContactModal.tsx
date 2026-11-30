@@ -47,7 +47,7 @@ const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) => {
   const [submitError, setSubmitError] = useState("");
   const [calcomUrl, setCalcomUrl] = useState(() =>
     // buildCalcomEmbedUrl(process.env.NEXT_PUBLIC_CALCOM_URL)
-      buildCalcomEmbedUrl('https://cal.com/bilal-hashmi-hs94hb/30min')
+      buildCalcomEmbedUrl('https://cal.com/bawdic-soft-cak93o/30min')
 
   );
 
@@ -68,7 +68,7 @@ const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) => {
     setSubmitError("");
 
     // const configuredCalcomUrl = process.env.NEXT_PUBLIC_CALCOM_URL?.trim();
-    const configuredCalcomUrl = 'https://cal.com/bilal-hashmi-hs94hb/30min';
+    const configuredCalcomUrl = 'https://cal.com/bawdic-soft-cak93o/30min';
 
     if (!configuredCalcomUrl) {
       setSubmitError("Booking is not configured yet. Please try again later.");
