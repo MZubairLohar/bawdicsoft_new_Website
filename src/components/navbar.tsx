@@ -2226,16 +2226,14 @@ const Navbar: FC<NavbarProps> = () => {
 
   // ✅ Gradient link class
   const linkClass = `text-sm font-bold leading-6 text-[17px] transition-all duration-300 focus:outline-none ${
-    scrolled
-      ? "bg-[linear-gradient(135deg,#0c1f33_0%,#0f3b5c_60%,#0e5580_100%)] bg-clip-text text-transparent"
-      : "text-white hover:text-gray-300 focus:text-white active:text-white"
+    "text-white hover:text-blue-300 focus:text-white active:text-white"
   }`;
 
   return (
     <>
     <header
       className={`sticky top-0 z-40 transition-all duration-300 ${
-        scrolled ? "bg-white shadow-md" : "bg-transparent"
+        "bg-[#0B1530] shadow-md"
       }`}
     >
       <nav
@@ -2243,17 +2241,15 @@ const Navbar: FC<NavbarProps> = () => {
         aria-label="Global"
       >
         {/* LEFT: Logo */}
-        <div className="flex min-w-0 items-center lg:flex-1">
+        <div className="flex min-w-0 items-center lg:flex-none">
           <Link
             href="/"
             className={`inline-flex min-w-0 items-center gap-2 whitespace-nowrap text-[20px] font-semibold transition-all duration-300 sm:text-[23px] md:text-[30px] md:font-bold ${
-              scrolled
-                ? "bg-[linear-gradient(135deg,#0c1f33_0%,#0f3b5c_60%,#0e5580_100%)] bg-clip-text text-transparent"
-                : "text-white"
+                "text-white"
             }`}
           >
             <Image
-              className={`h-8 w-8 shrink-0 md:h-10 md:w-10 ${scrolled ? "" : "brightness-0 invert"}`}
+              className="h-8 w-8 shrink-0 brightness-0 invert md:h-10 md:w-10"
               src={logo}
               alt=""
               width={40}
@@ -2279,7 +2275,7 @@ const Navbar: FC<NavbarProps> = () => {
         </div>
 
         {/* CENTER: Links */}
-        <Popover.Group className="hidden lg:flex lg:gap-x-12">
+        <Popover.Group className="hidden lg:ml-auto lg:flex lg:items-center lg:gap-x-7">
           <Link href="/" className={linkClass}>
             Home
           </Link>
@@ -3158,12 +3154,12 @@ const Navbar: FC<NavbarProps> = () => {
           >
             About
           </Link>
-<Link
+{/* <Link
   href="/blogs"
   className={linkClass}
 >
   Blog
-</Link>
+</Link> */}
 {/* 
           <Link
             href="/careers"
@@ -3180,7 +3176,7 @@ const Navbar: FC<NavbarProps> = () => {
         </Popover.Group>
 
         {/* RIGHT: CTA button (desktop) */}
-        <div className="hidden lg:flex lg:flex-1 lg:justify-end">
+        <div className="hidden lg:flex lg:ml-7 lg:flex-none lg:justify-end">
           <button
             onClick={handlePrimaryCTA}
             className="px-6 py-2.5 text-base font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-lg transition-all duration-300 ease-in-out transform hover:scale-105 focus:outline-none focus:ring-4 focus:ring-blue-500/50 shadow-lg"
@@ -3196,7 +3192,7 @@ const Navbar: FC<NavbarProps> = () => {
         onClose={setMobileMenuOpen}
       >
         <div className="fixed inset-0" />
-        <Dialog.Panel className="fixed inset-y-0 right-0 z-50 w-full overflow-y-auto bg-white px-6 py-6 sm:max-w-sm sm:ring-1 sm:ring-gray-900/10">
+        <Dialog.Panel className="fixed inset-y-0 right-0 z-50 w-full overflow-y-auto bg-[#0B1530] px-6 py-6 text-white sm:max-w-sm sm:ring-1 sm:ring-white/10">
           <div className="flex items-center justify-between">
             <Link href="/" className="-m-1.5 p-1.5">
               <span className="sr-only">Your Services</span>

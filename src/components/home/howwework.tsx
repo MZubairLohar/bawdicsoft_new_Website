@@ -421,7 +421,7 @@ const HowWeWorkSection: FC = () => {
   ];
 
   return (
-    <section className="py-10 sm:py-12 md:py-16 bg-gray-50">
+    <section className="py-10 sm:py-12 md:py-16 bg-[#0B1530] text-white">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center mb-8 md:mb-10">
@@ -434,7 +434,7 @@ const HowWeWorkSection: FC = () => {
             From Idea to Launch in{" "}
             <span className="text-blue-600">Three Steps</span>
           </h2>
-          <p className="text-[16px] sm:text-[12px] md:text-[16px] text-gray-500 max-w-2xl mx-auto px-2">
+          <p className="text-[16px] sm:text-[12px] md:text-[16px] text-slate-300 max-w-2xl mx-auto px-2">
             A clear process, so you always know what happens next.
           </p>
         </div>
@@ -450,7 +450,7 @@ const HowWeWorkSection: FC = () => {
                 key={step.id}
                 onClick={() => setActiveStep(step.id)}
                 style={{ animationDelay: `${i * 120}ms` }}
-                className={`animate-card-in opacity-0 bg-white rounded-2xl p-5 sm:p-6 border cursor-pointer transition-all duration-300 ease-out hover:-translate-y-1.5 hover:shadow-2xl ${
+                className={`animate-card-in opacity-0 bg-[#111C32] text-white rounded-2xl p-5 sm:p-6 border cursor-pointer transition-all duration-300 ease-out hover:-translate-y-1.5 hover:shadow-2xl ${
                   activeStep === step.id
                     ? "border-blue-500 shadow-xl ring-1 ring-blue-100"
                     : "border-gray-100 shadow-lg shadow-gray-200/60"
@@ -464,13 +464,13 @@ const HowWeWorkSection: FC = () => {
                 </div>
 
                 {/* Step Title */}
-                <h3 className="text-base sm:text-lg font-bold text-gray-900 mb-1">
+                <h3 className="text-base sm:text-lg font-bold text-white mb-1">
                   {step.title}
                 </h3>
 
                 {/* Duration */}
                 {step.duration && (
-                  <span className="inline-block text-[11px] sm:text-xs font-medium text-gray-500 bg-gray-100 px-2.5 sm:px-3 py-1 rounded-full mb-3 sm:mb-4">
+                  <span className="inline-block text-[11px] sm:text-xs font-medium text-slate-300 bg-white/10 px-2.5 sm:px-3 py-1 rounded-full mb-3 sm:mb-4">
                     {step.duration}
                   </span>
                 )}
@@ -492,7 +492,7 @@ const HowWeWorkSection: FC = () => {
                           clipRule="evenodd"
                         />
                       </svg>
-                      <span className="text-xs sm:text-sm text-gray-700 leading-relaxed">
+                      <span className="text-xs sm:text-sm text-slate-300 leading-relaxed">
                         {item}
                       </span>
                     </div>

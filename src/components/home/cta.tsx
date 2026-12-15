@@ -269,6 +269,7 @@ import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, Mail, Calendar, Send, CheckCircle2 } from "lucide-react";
 import emailjs from "@emailjs/browser";
+import Image from "next/image";
 
 const Cta = () => {
   const [showCalendlyForm, setShowCalendlyForm] = useState(false);
@@ -346,76 +347,90 @@ const Cta = () => {
   };
 
   return (
-    <div className="w-full flex justify-center py-12 px-4 sm:px-6 bg-white">
-      {/* CTA Card - Centered with proper width and padding */}
-      <div className="relative w-full max-w-4xl bg-gradient-to-r from-blue-500 to-cyan-700 rounded-3xl p-10 md:p-14 overflow-hidden shadow-2xl shadow-blue-900/20">
-        {/* Decorative background patterns */}
-        <div className="absolute inset-0 opacity-20 pointer-events-none">
-          <div className="absolute top-0 right-0 w-[30rem] h-[30rem] bg-white rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
-          <div className="absolute bottom-0 left-0 w-[20rem] h-[20rem] bg-cyan-300 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2"></div>
-        </div>
+    <div className="w-full bg-[#0B1530] px-4 py-12 sm:px-6 sm:py-16 lg:px-12 lg:py-20">
+      <motion.div
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.25 }}
+        transition={{ duration: 0.55, ease: "easeOut" }}
+        className="relative mx-auto overflow-hidden rounded-[20px] bg-[#0B1120] text-white shadow-[0_24px_70px_rgba(11,17,32,.18)]"
+      >
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_78%_55%,rgba(56,189,248,.14),transparent_26%),radial-gradient(circle_at_12%_100%,rgba(37,99,235,.18),transparent_32%)]" />
 
-        <div className="relative z-10 text-center">
-          {/* Animated pill badge */}
-          {/* <div className="inline-flex items-center space-x-2 mb-6 bg-white/10 px-4 py-1.5 rounded-full backdrop-blur-md border border-white/20">
-            <div className="w-1.5 h-1.5 bg-green-400 rounded-full animate-pulse"></div>
-            <span className="text-xs font-semibold text-white/90 tracking-wide uppercase">
-              Available for new projects
-            </span>
-          </div> */}
+        <div className="relative grid min-h-[390px] items-center lg:grid-cols-[1.15fr_.85fr]">
+          <div className="px-7 py-12 sm:px-10 lg:px-[clamp(48px,6vw,88px)] lg:py-14">
+            <h3 className="max-w-[620px] text-[38px] font-extrabold leading-[1.03] tracking-[-0.04em] text-white sm:text-[52px] lg:text-[58px]">
+              Have an idea?
+              <br />
+              Let's build it.
+            </h3>
 
-          <h3 className="text-3xl md:text-4xl font-extrabold mb-5 text-white tracking-tight leading-tight">
-            Have an idea? <br className="sm:hidden" /> Let's build it.
-          </h3>
+            <p className="mt-5 max-w-[620px] text-[15px] leading-7 text-slate-300 sm:text-[17px]">
+              Book a free consultation. You'll leave with a clearer scope, an honest view
+              of the risks and a realistic budget, whether or not you hire us.
+            </p>
 
-          <p className="text-base md:text-[16px] text-blue-50 max-w-2xl mx-auto mb-10 leading-relaxed">
-            Book a free call with Syed Bilal, CEO of BawdicSoft. No sales pitch,
-            just a clear plan for your next step.
-          </p>
+            <div className="mt-6 flex items-center gap-3 lg:hidden">
+              <div className="relative h-14 w-14 flex-none overflow-hidden rounded-full border-2 border-blue-300/30">
+                <Image
+                  src="/assets/1702415303384.png"
+                  alt="Syed Bilal Hashmi"
+                  fill
+                  sizes="56px"
+                  className="object-cover object-[50%_35%]"
+                />
+              </div>
+              <div>
+                <p className="text-sm font-bold text-white">Talk with Syed Bilal Hashmi</p>
+                <p className="mt-1 text-xs leading-5 text-slate-300">
+                  Founder &amp; CEO
+                </p>
+              </div>
+            </div>
 
-          <div className="flex flex-col sm:flex-row justify-center items-center gap-4">
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <button
               onClick={handleCalendlyClick}
-              className="group w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 bg-white text-blue-700 rounded-xl font-bold text-base transition-all duration-300 hover:bg-gray-50 hover:shadow-xl hover:-translate-y-0.5"
+              className="group inline-flex min-h-12 items-center justify-center rounded-xl bg-blue-600 px-7 text-sm font-bold text-white shadow-[0_12px_30px_rgba(37,99,235,.28)] transition hover:-translate-y-0.5 hover:bg-blue-700"
             >
-              Book a free call
-              <svg
-                className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth="2"
-                  d="M17 8l4 4m0 0l-4 4m4-4H3"
-                />
-              </svg>
+              Book a consultation
+              <span className="ml-2 transition-transform group-hover:translate-x-1">→</span>
             </button>
 
             <button
               onClick={handleWhatsAppClick}
-              className="group w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 bg-transparent border-2 border-white/30 text-white hover:bg-white/10 hover:border-white rounded-xl font-bold text-base backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5"
+              className="group inline-flex min-h-12 items-center justify-center rounded-xl border border-white/25 bg-white/[0.03] px-7 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:bg-white/10"
             >
-              WhatsApp Us Directly
-              <svg
-                className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth="2"
-                  d="M17 8l4 4m0 0l-4 4m4-4H3"
-                />
-              </svg>
+              WhatsApp us directly
+              <span className="ml-2 transition-transform group-hover:translate-x-1">→</span>
             </button>
+            </div>
+          </div>
+
+          <div className="relative hidden h-full min-h-[390px] items-center justify-center border-l border-white/10 lg:flex">
+            <div className="relative flex items-center gap-4 pr-10">
+              <motion.div
+                whileHover={{ scale: 1.035 }}
+                className="relative h-20 w-20 flex-none overflow-hidden rounded-full border-2 border-blue-300/30 shadow-[0_14px_35px_rgba(2,132,199,.25)]"
+              >
+                <Image
+                  src="/assets/1702415303384.png"
+                  alt="Syed Bilal Hashmi"
+                  fill
+                  sizes="80px"
+                  className="object-cover object-[50%_35%]"
+                />
+              </motion.div>
+              <div className="max-w-[260px]">
+                <p className="text-sm font-bold text-white">Talk with Syed Bilal Hashmi</p>
+                <p className="mt-1 text-[13px] leading-5 text-slate-300">
+                  Founder &amp; CEO. Free call, usually within one business day.
+                </p>
+              </div>
+            </div>
           </div>
         </div>
-      </div>
+      </motion.div>
 
       {/* Modal - Logic Unchanged */}
       <AnimatePresence>
@@ -492,7 +507,7 @@ const Cta = () => {
                       <button
                         type="submit"
                         disabled={loading}
-                        className="w-full py-3.5 bg-gradient-to-r from-sky-600 to-blue-600 hover:from-sky-700 hover:to-blue-700 text-white font-semibold rounded-xl shadow-lg shadow-blue-600/20 hover:shadow-xl hover:shadow-blue-600/30 transition-all duration-200 flex items-center justify-center gap-2 disabled:opacity-70 text-sm"
+                        className="w-full py-3.5 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-xl shadow-lg shadow-blue-600/20 hover:shadow-xl hover:shadow-blue-600/30 transition-all duration-200 flex items-center justify-center gap-2 disabled:opacity-70 text-sm"
                       >
                         {loading ? (
                           <svg

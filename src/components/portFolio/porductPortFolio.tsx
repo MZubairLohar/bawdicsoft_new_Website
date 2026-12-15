@@ -31,7 +31,7 @@ const services: ServiceItem[] = [
 
 const ProductServices: FC = () => {
   return (
-    <section className="border-t border-gray-900 bg-gray-950 px-4 py-14 sm:px-6 sm:py-20 md:px-12 md:py-24">
+    <section className="border-t border-white/10 bg-[#0B1530] px-4 py-14 sm:px-6 sm:py-20 md:px-12 md:py-24">
       <div className="mx-auto max-w-7xl">
         <div className="mb-10 text-center sm:mb-16">
           <h2 className="mb-3 text-3xl font-extrabold text-white sm:mb-4 sm:text-4xl md:text-5xl">

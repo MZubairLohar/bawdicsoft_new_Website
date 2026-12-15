@@ -33,24 +33,20 @@ const DocumtentsSectins: FC<documentsProps> = () => {
     // </div>
 
     // new
-    <div className="flex justify-center items-center">
-
-    <div className="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-0 place-items-center py-16 md:px-5  max-w-7xl">
-      <div className="px-5"> 
-        <Image src={"/images/aboutImages/mission.jpg"}  alt="image" width={400} height={600} className="h-60 w-full md:h-[440px]   rounded-3xl"/>
+    <section className="bg-[#111C32] px-5 py-16 text-white sm:px-8 sm:py-20 lg:px-12 lg:py-24">
+      <div className="mx-auto max-w-[1240px]">
+        <h2 className="max-w-[820px] text-[36px] font-extrabold leading-[1.08] tracking-[-0.035em] sm:text-[48px] lg:text-[52px]">
+          We Are Professional Software Service &amp; Development
+        </h2>
+        <p className="mt-6 max-w-[980px] text-[16px] leading-7 text-blue-50 sm:text-[18px] sm:leading-8">
+          Founded with a vision to redefine technological excellence, BawdicSoft is a dynamic
+          team of skilled professionals passionate about harnessing the power of technology to
+          solve real-world challenges. Our expertise spans across Artificial Intelligence (AI),
+          Blockchain, Web Applications, Mobile Applications, and WordPress Website Development,
+          enabling us to provide holistic solutions tailored to your unique needs.
+        </p>
       </div>
-      <div className="flex flex-col gap-3 px-5">
-        <p className="text-sky-950">About Us</p>
-        <h4 className="  text-2xl  md:text-4xl lg:text-5xl font-bold">We Are Professional Software Service & Development</h4>
-        <p>Founded with a vision to redefine technological excellence, BawdicSoft is a dynamic team of skilled professionals passionate about harnessing the power of technology to solve real-world challenges. Our expertise spans across Artificial Intelligence (AI), Blockchain, Web Applications, Mobile Applications, and WordPress Website Development, enabling us to provide holistic solutions tailored to your unique needs.</p>
-        <div className="flex gap-1 md:gap-3 items-center pt-5">
-          <Link href={""} className="bg-sky-950 text-white  py-3 px-2 text-sm md:text-lg text-center md:py-4 md:px-4 lg:px-16 hover:bg-sky-700 rounded-xl font-semibold">Show More</Link>
-          <Link href={""} className="bg-sky-950 text-white p-2 md:p-3 lg:p-4 rounded-full hover:bg-sky-700"><Image src="/images/aboutImages/videoicon.svg" alt="" width={30} height={30} className=""/></Link>
-          <p className="text-black  text-sm md:text-md">WATCH VIDEO</p>
-        </div>
-      </div>
-    </div>
-    </div>
+    </section>
   );
 };
 export default DocumtentsSectins;

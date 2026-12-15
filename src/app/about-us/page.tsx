@@ -63,8 +63,8 @@ interface aboutUsProps {}
    <div>
     <HeroSection />
     <DocumtentsSectins />
-    <OurVisionMission />
     <OurTeam />
+     <OurVisionMission />
     <OurSevices />
    </div>
     </>

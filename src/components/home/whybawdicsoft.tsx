@@ -1011,14 +1011,14 @@ const WhyBawdicSoftSection: FC = () => {
   };
 
   return (
-    <section className="py-12 md:py-18 bg-[#FEFEFF] overflow-hidden">
+    <section className="py-12 md:py-18 bg-[#0B1530] text-white overflow-hidden">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center mb-16">
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold mb-3">
             The BawdicSoft <span className="text-blue-600">Difference</span>
           </h2>
-          <p className="text-[12px] md:text-[16px] text-gray-500 max-w-xl mx-auto">
+          <p className="text-[12px] md:text-[16px] text-slate-300 max-w-xl mx-auto">
             What you get when you build with us
           </p>
         </div>
@@ -1070,7 +1070,7 @@ const WhyBawdicSoftSection: FC = () => {
                 {/* Top Section (White/Glass) */}
                 <div
                   className={`absolute top-0 left-0 right-0 h-[45%] flex flex-col items-center justify-center z-10 rounded-b-[2.5rem] transition-colors duration-500 ${
-                    isActive ? "bg-white" : "bg-gray-50"
+                    isActive ? "bg-[#111C32] border border-white/10" : "bg-[#111C32]/70 border border-white/5"
                   }`}
                 >
                   <div
@@ -1079,7 +1079,7 @@ const WhyBawdicSoftSection: FC = () => {
                     {advantage.icon}
                   </div>
                   <h3
-                    className={`text-xl md:text-2xl font-extrabold text-center px-6 transition-colors duration-300 ${isActive ? "text-gray-900" : "text-gray-500"}`}
+                    className={`text-xl md:text-2xl font-extrabold text-center px-6 transition-colors duration-300 ${isActive ? "text-white" : "text-slate-400"}`}
                   >
                     {advantage.title}
                   </h3>

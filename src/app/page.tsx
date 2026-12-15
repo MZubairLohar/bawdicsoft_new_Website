@@ -33,7 +33,12 @@ export const metadata = {
 import Footer from "@/components/footer";
 // import Expertise from "@/components/home/expertiseweb";
 // import OurTeam from "@/components/home/team";
-import HeroSection from "@/components/home/heroSection";
+// import HeroSection from "@/components/home/heroSection";
+import HeroRedesign from "@/components/home/heroRedesign";
+import DisciplinesSection from "@/components/home/disciplines";
+import PartnerSection from "@/components/home/partner";
+import ProjectsSection from "@/components/home/projects";
+import TechnologySection from "@/components/home/technology";
 // import OfferSection from "@/components/home/offer";
 import SevicesOffer from "@/components/home/servicesOffer";
 import Navbar from "@/components/navbar";
@@ -83,7 +88,10 @@ export default function Home() {
 }` }}
       />
       {/* <StickyHeader /> */}
-      <HeroSection />
+      <HeroRedesign />
+      <DisciplinesSection />
+      <PartnerSection />
+      <ProjectsSection />
       <TrustSignalsSection />
       {/* <AIProducts /> */}
       {/* <LeadMagnet /> */}
@@ -93,6 +101,7 @@ export default function Home() {
       {/* <CaseStudiesSection /> */}
       <HowWeWorkSection />
       <SecurityComplianceSection />
+      <TechnologySection />
       <Cta />
       <ExitPopup />
       {/* <OfferSection />

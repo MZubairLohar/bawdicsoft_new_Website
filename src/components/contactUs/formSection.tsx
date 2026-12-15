@@ -204,24 +204,23 @@ const FormSection: FC = () => {
   };
 
   return (
-    <section className="w-full flex justify-center items-center py-12 px-6">
-      <div className="p-5 md:p-8 lg:p-10 grid grid-cols-1 md:grid-cols-2 rounded-3xl gap-8 bg-white shadow-2xl max-w-6xl w-full">
-        {/* FORM */}
-        <div>
-          <p className="text-sky-700 py-3">FORM CONTACT</p>
-          <h3 className="text-3xl font-bold">Let's Talk to Us</h3>
+    <section className="w-full bg-[#0B1530] px-5 py-16 text-white sm:px-8 sm:py-20 lg:px-12 lg:py-24">
+      <div className="mx-auto grid max-w-[1240px] overflow-hidden rounded-[22px] border border-white/10 bg-[#111C32] shadow-[0_24px_70px_rgba(2,6,23,.24)] lg:grid-cols-[1fr_.62fr]">
+        <div className="p-6 sm:p-8 lg:p-12">
+          <p className="mb-3 text-xs font-bold uppercase tracking-[0.16em] text-blue-400">Form contact</p>
+          <h3 className="text-[36px] font-extrabold leading-tight tracking-[-0.035em] sm:text-[46px]">Let's talk to us</h3>
 
-          <form onSubmit={submitHandler} className="flex flex-col gap-5">
+          <form onSubmit={submitHandler} className="mt-8 flex flex-col gap-4">
             <div className="grid md:grid-cols-2 gap-2">
               <input
                 ref={firstNameRef}
                 placeholder="First Name"
-                className="bg-sky-100 rounded-xl p-3"
+                className="rounded-xl border border-white/10 bg-white/[0.06] px-4 py-3 text-sm text-white outline-none placeholder:text-slate-400 transition focus:border-blue-400 focus:ring-4 focus:ring-blue-500/10"
               />
               <input
                 ref={lastNameRef}
                 placeholder="Last Name"
-                className="bg-sky-100 rounded-xl p-3"
+                className="rounded-xl border border-white/10 bg-white/[0.06] px-4 py-3 text-sm text-white outline-none placeholder:text-slate-400 transition focus:border-blue-400 focus:ring-4 focus:ring-blue-500/10"
               />
             </div>
 
@@ -229,84 +228,78 @@ const FormSection: FC = () => {
               <input
                 ref={phoneRef}
                 placeholder="Phone Number"
-                className="bg-sky-100 rounded-xl p-3"
+                className="rounded-xl border border-white/10 bg-white/[0.06] px-4 py-3 text-sm text-white outline-none placeholder:text-slate-400 transition focus:border-blue-400 focus:ring-4 focus:ring-blue-500/10"
               />
               <input
                 ref={emailRef}
                 type="email"
                 placeholder="Email"
-                className="bg-sky-100 rounded-xl p-3"
+                className="rounded-xl border border-white/10 bg-white/[0.06] px-4 py-3 text-sm text-white outline-none placeholder:text-slate-400 transition focus:border-blue-400 focus:ring-4 focus:ring-blue-500/10"
               />
             </div>
 
             <input
               ref={subjectRef}
               placeholder="Subject"
-              className="bg-sky-100 rounded-xl p-3"
+              className="rounded-xl border border-white/10 bg-white/[0.06] px-4 py-3 text-sm text-white outline-none placeholder:text-slate-400 transition focus:border-blue-400 focus:ring-4 focus:ring-blue-500/10"
             />
             <textarea
               ref={messageRef}
               placeholder="Message"
-              className="bg-sky-100 rounded-xl p-3"
+              rows={5}
+              className="resize-none rounded-xl border border-white/10 bg-white/[0.06] px-4 py-3 text-sm text-white outline-none placeholder:text-slate-400 transition focus:border-blue-400 focus:ring-4 focus:ring-blue-500/10"
             />
 
             <button
               type="submit"
               disabled={isSubmitting}
-              className="bg-sky-950 hover:bg-sky-700 text-white font-semibold py-3 rounded-3xl disabled:opacity-50 disabled:cursor-not-allowed"
+              className="mt-2 inline-flex min-h-12 items-center justify-center rounded-xl bg-blue-600 px-7 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
             >
-              {isSubmitting ? "Sending..." : "Submit"}
+              {isSubmitting ? "Sending..." : "Send message"}
             </button>
           </form>
         </div>
 
-        {/* SOCIAL */}
-        <div className="md:px-10 lg:px-16">
-          <p className="text-sm md:text-md text-sky-700 py-3">SOCIAL MEDIA</p>
-          <h4 className="text-2xl md:text-3xl lg:text-4xl font-bold">
-            Connect With Us
-          </h4>
-          <div className="flex flex-row py-2">
-            <span className="bg-sky-600 w-[100px] h-[2px]"></span>
-            <span className="bg-gray-200 w-[300px] h-[2px]"></span>
-          </div>
-          <p>
+        <aside className="border-t border-white/10 bg-[radial-gradient(circle_at_80%_10%,rgba(37,99,235,.18),transparent_35%)] p-6 sm:p-8 lg:border-l lg:border-t-0 lg:p-12">
+          <p className="mb-3 text-xs font-bold uppercase tracking-[0.16em] text-blue-400">Social media</p>
+          <h4 className="text-[30px] font-extrabold leading-tight">Connect with us</h4>
+          <p className="mt-5 text-[15px] leading-7 text-slate-300">
             Stay connected with Bawdicsoft for the latest updates, insights, and
             innovations in technology. Follow us on social media to join our
             community and see how we're shaping the future with cutting-edge
             solutions in AI, Blockchain, and more.
           </p>
-          <div className="flex flex-wrap gap-2 pt-10">
+          <div className="mt-8 grid grid-cols-2 gap-3">
             <Link
               href="https://wa.me/+923178866631"
               target="_blank"
-              className="flex rounded-full bg-sky-900 justify-center items-center p-2 cursor-pointer"
+              className="flex min-h-14 items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/[0.05] text-sm font-bold transition hover:-translate-y-0.5 hover:border-blue-400/40 hover:bg-blue-600"
             >
-              <FaWhatsapp className="text-white text-2xl" />
+              <FaWhatsapp className="text-lg" /> WhatsApp
             </Link>
             <Link
               href="https://www.linkedin.com/company/77098544/admin/feed/posts/"
               target="_blank"
-              className="flex rounded-full bg-sky-900 justify-center items-center p-2 cursor-pointer"
+              className="flex min-h-14 items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/[0.05] text-sm font-bold transition hover:-translate-y-0.5 hover:border-blue-400/40 hover:bg-blue-600"
             >
-              <FaLinkedin className="text-white text-2xl" />
+              <FaLinkedin className="text-lg" /> LinkedIn
             </Link>
             <Link
               href="https://twitter.com/BawdicSoft"
               target="_blank"
-              className="flex rounded-full bg-sky-900 justify-center items-center p-2 cursor-pointer"
+              className="flex min-h-14 items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/[0.05] text-sm font-bold transition hover:-translate-y-0.5 hover:border-blue-400/40 hover:bg-blue-600"
             >
-              <GrTwitter className="text-white text-2xl" />
+              <GrTwitter className="text-lg" /> Twitter
             </Link>
             <Link
               href="https://www.facebook.com/BawdicSoftPvtLtd"
               target="_blank"
-              className="flex rounded-full bg-sky-900 justify-center items-center p-2 cursor-pointer"
+              className="flex min-h-14 items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/[0.05] text-sm font-bold transition hover:-translate-y-0.5 hover:border-blue-400/40 hover:bg-blue-600"
             >
-              <MdFacebook className="text-white text-2xl" />
+              <MdFacebook className="text-lg" /> Facebook
             </Link>
           </div>
-        </div>
+        </aside>
       </div>
     </section>
   );

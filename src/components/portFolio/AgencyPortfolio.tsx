@@ -149,7 +149,7 @@ const AgencyPortfolio = () => {
 
   return (
     <>
-      <section id="portfolio-grid" className="bg-white px-4 py-12 text-gray-900 sm:px-6 sm:py-16 md:px-12 md:py-24">
+      <section id="portfolio-grid" className="bg-[#0B1530] px-4 py-12 text-white sm:px-6 sm:py-16 md:px-12 md:py-24">
         <div className="mx-auto max-w-7xl">
           {/* <div className="mb-10 text-center">
             <p className="text-sm font-bold uppercase tracking-[0.18em] text-blue-600">Selected work of our team</p>
@@ -170,7 +170,7 @@ const AgencyPortfolio = () => {
                   onClick={() => setActiveFilter(filter)}
                   className={`rounded-full border px-3 py-2 text-[11px] font-bold transition sm:px-4 sm:text-xs ${activeFilter === filter
                     ? "border-blue-600 bg-blue-600 text-white shadow-md"
-                    : "border-slate-200 bg-white text-slate-600 hover:border-blue-300 hover:text-blue-600"}`}
+                    : "border-white/15 bg-[#111C32] text-slate-300 hover:border-blue-500/50 hover:text-white"}`}
                 >
                   {filter === "All" ? "All Projects" : filter === "AI" ? "AI & Data" : filter === "Web" ? "Web Development" : filter}
                 </button>
@@ -181,25 +181,25 @@ const AgencyPortfolio = () => {
               value={search}
               onChange={(event) => setSearch(event.target.value)}
               placeholder="Search projects..."
-              className="min-w-0 w-full rounded-lg border border-slate-200 px-4 py-2.5 text-sm outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 sm:w-64"
+              className="min-w-0 w-full rounded-lg border border-white/10 bg-[#111C32] px-4 py-2.5 text-sm text-white outline-none placeholder:text-slate-400 transition focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 sm:w-64"
             />
           </div>
 
           {loading ? (
-            <div className="py-12 text-center text-sm text-gray-500">Loading projects...</div>
+            <div className="py-12 text-center text-sm text-slate-300">Loading projects...</div>
           ) : (
             <div className="grid min-w-0 grid-cols-1 gap-4 sm:gap-6 md:grid-cols-2">
               {filteredProjects.map((project) => (
-                <article key={project.id} className="group min-w-0 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_8px_30px_rgba(15,35,60,.05)] transition duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-[0_18px_55px_rgba(12,32,58,.12)]">
+                <article key={project.id} className="group min-w-0 overflow-hidden rounded-2xl border border-white/10 bg-[#111C32] shadow-[0_8px_30px_rgba(2,6,23,.18)] transition duration-300 hover:-translate-y-1 hover:border-blue-500/40 hover:shadow-[0_18px_55px_rgba(2,6,23,.28)]">
                   <div className="relative h-48 overflow-hidden bg-slate-100 sm:h-56 md:h-60">
                     <Image src={project.projectImage} alt={project.alternate} fill sizes="(max-width: 768px) 100vw, 50vw" className="object-contain p-4 sm:p-5 transition-transform duration-500 group-hover:scale-105" />
                   </div>
                   <div className="min-w-0 p-4 sm:p-5 md:p-6">
-                    <h3 className="break-words text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">{project.projectName}</h3>
-                    <p className="mt-3 text-sm leading-6 text-slate-500 sm:min-h-16">{project.projectDesc}</p>
+                    <h3 className="break-words text-xl font-bold tracking-tight text-white sm:text-2xl">{project.projectName}</h3>
+                    <p className="mt-3 text-sm leading-6 text-slate-300 sm:min-h-16">{project.projectDesc}</p>
                     <div className="mt-4 flex flex-wrap gap-2">
                       {project.technologies.slice(0, 4).map((technology) => (
-                        <span key={technology} className="rounded-full border border-blue-100 bg-blue-50 px-2.5 py-1 text-[11px] font-semibold text-blue-700">{technology}</span>
+                        <span key={technology} className="rounded-full border border-blue-400/20 bg-blue-500/10 px-2.5 py-1 text-[11px] font-semibold text-blue-300">{technology}</span>
                       ))}
                     </div>
                     <div className="mt-5 flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
@@ -218,30 +218,30 @@ const AgencyPortfolio = () => {
             </div>
           )}
           {!loading && filteredProjects.length === 0 && (
-            <div className="rounded-xl border border-dashed border-slate-200 py-12 text-center text-sm text-slate-500">No projects match your search.</div>
+            <div className="rounded-xl border border-dashed border-white/15 py-12 text-center text-sm text-slate-300">No projects match your search.</div>
           )}
         </div>
       </section>
 
-      <section id="case-studies" className="bg-slate-50 px-4 py-12 sm:px-6 sm:py-16 md:px-12 md:py-24">
+      <section id="case-studies" className="bg-[#0B1530] px-4 py-12 text-white sm:px-6 sm:py-16 md:px-12 md:py-24">
         <div className="mx-auto max-w-7xl">
           <div className="mx-auto mb-8 max-w-3xl text-center sm:mb-10">
             <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-blue-600">From challenge to measurable impact</p>
-            <h2 className="mt-3 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl md:text-5xl">Enterprise success stories.</h2>
-            <p className="mt-4 text-sm leading-7 text-slate-500 md:text-base">
+            <h2 className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl md:text-5xl">Enterprise success stories.</h2>
+            <p className="mt-4 text-sm leading-7 text-slate-300 md:text-base">
               Real-world examples of how we help enterprises overcome challenges and achieve measurable results.
             </p>
           </div>
 
           <div className="grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-2">
             {enterpriseCaseStudies.map((caseStudy) => (
-              <article key={caseStudy.id} className="flex min-w-0 flex-col rounded-2xl border border-slate-200 bg-white p-4 shadow-[0_8px_25px_rgba(16,43,74,.06)] transition hover:-translate-y-1 hover:border-blue-200 hover:shadow-[0_18px_45px_rgba(16,43,74,.10)] sm:min-h-[250px] sm:p-6">
+              <article key={caseStudy.id} className="flex min-w-0 flex-col rounded-2xl border border-white/10 bg-[#111C32] p-4 shadow-[0_8px_25px_rgba(2,6,23,.18)] transition hover:-translate-y-1 hover:border-blue-500/40 hover:shadow-[0_18px_45px_rgba(2,6,23,.28)] sm:min-h-[250px] sm:p-6">
                 <div className="flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
                   <span className="rounded-full bg-blue-50 px-3 py-1 text-[11px] font-bold text-blue-700">{caseStudy.industry}</span>
                   <span className="text-[10px] text-slate-400">Case study · Anonymized client</span>
                 </div>
-                <h3 className="mt-3 break-words text-lg font-bold leading-snug text-slate-900 sm:mt-4 sm:text-xl">{caseStudy.title}</h3>
-                <p className="mt-3 line-clamp-3 text-sm leading-6 text-slate-500">{caseStudy.challenge}</p>
+                <h3 className="mt-3 break-words text-lg font-bold leading-snug text-white sm:mt-4 sm:text-xl">{caseStudy.title}</h3>
+                <p className="mt-3 line-clamp-3 text-sm leading-6 text-slate-300">{caseStudy.challenge}</p>
                 <div className="mt-auto flex flex-col items-start gap-3 pt-5 sm:flex-row sm:items-end sm:justify-between sm:gap-4">
                   <span className="text-xs font-bold text-slate-600">{caseStudy.client}</span>
                   <button type="button" onClick={() => setSelectedCase(caseStudy)} className="shrink-0 rounded-lg bg-blue-50 px-3 py-2 text-xs font-bold text-blue-700 transition hover:bg-blue-600 hover:text-white">

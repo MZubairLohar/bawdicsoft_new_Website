@@ -25,22 +25,35 @@ const HeroSection: FC<HeroSectionProps> = () => {
     //     </p>
     //   </div>
     // </section>
-    <section
-      className="flex justify-center flex-col items-center  bg-gradient-to-r from-sky-950 px-8  via-sky-700 via-30% to-sky-600 to-70%
-     bg-blend-multiply"
-      style={{
-        height: "calc(100vh - 48px)",
-      }}
-    >
-      <h4 className=" text-3xl md:text-4xl  lg:text-7xl font-bold text-white text-center ">
-        About Us
-      </h4>
-      <p className="mb-8 text-lg md:text-xl font-normal text-gray-200 pt-5 max-w-5xl text-center">
-        Welcome to BawdicSoft, a trailblazing technology company dedicated to
-        delivering innovative and transformative digital solutions. At
-        BawdicSoft, we specialize in a wide array of cutting-edge services,
-        empowering businesses and individuals to thrive in the digital age.
-      </p>
+    <section className="bg-[#0B1530] px-5 py-16 text-white sm:px-8 sm:py-20 lg:px-12 lg:py-24">
+      <div className="mx-auto grid max-w-[1240px] items-end gap-12 lg:grid-cols-[1.08fr_.92fr] lg:gap-16">
+        <div>
+          <p className="mb-5 text-xs font-bold text-sky-700">About BawdicSoft</p>
+          <h1 className="max-w-[760px] text-[42px] font-extrabold leading-[1.04] tracking-[-0.04em] sm:text-[56px] lg:text-[64px]">
+            Welcome to BawdicSoft
+          </h1>
+          <p className="mt-7 max-w-[620px] text-[16px] leading-7 text-white sm:text-[18px] sm:leading-8">
+            Welcome to BawdicSoft, a trailblazing technology company dedicated to
+            delivering innovative and transformative digital solutions. At
+            BawdicSoft, we specialize in a wide array of cutting-edge services,
+            empowering businesses and individuals to thrive in the digital age.
+          </p>
+        </div>
+        <div className="grid gap-5 sm:grid-cols-3 lg:border-l lg:border-slate-200 lg:pl-10">
+          <div>
+            <p className="text-[24px] font-extrabold text-sky-600">2018</p>
+            <p className="mt-2 text-[13px] leading-5 text-slate-300">Founded in Karachi, Pakistan, as a software development studio.</p>
+          </div>
+          <div>
+            <p className="text-[24px] font-extrabold text-sky-600">22+</p>
+            <p className="mt-2 text-[13px] leading-5 text-slate-300">Professionals building AI, blockchain and SaaS products.</p>
+          </div>
+          <div>
+            <p className="text-[24px] font-extrabold text-sky-600">ISO</p>
+            <p className="mt-2 text-[13px] leading-5 text-slate-300">ISO 27001 certified, with an NDA on every project.</p>
+          </div>
+        </div>
+      </div>
     </section>
   );
 };

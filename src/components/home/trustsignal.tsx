@@ -291,14 +291,14 @@ const TrustSignalsSection: FC = () => {
   ];
 
   return (
-    <section className="py-16 md:py-24 bg-gradient-to-b from-white to-gray-50">
+    <section className="py-16 md:py-24 bg-[#0B1530] text-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Title */}
         <div className="text-center mb-12 md:mb-16">
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-4">
+          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-4">
            Trusted by teams who build with us
           </h2>
-          <p className="text-lg text-gray-600 max-w-3xl mx-auto">
+          <p className="text-lg text-slate-300 max-w-3xl mx-auto">
             Join hundreds of satisfied clients who trust us with their critical
             software development needs
           </p>
@@ -320,7 +320,7 @@ const TrustSignalsSection: FC = () => {
                 {clients.map((client, index) => (
               <div
                 key={index}
-                className="w-72 sm:w-80 flex-shrink-0 bg-white border border-gray-200 rounded-2xl p-6 shadow-sm hover:shadow-lg transition-all duration-300 text-center flex flex-col items-center"
+                className="w-72 sm:w-80 flex-shrink-0 bg-[#111C32] border border-white/10 rounded-2xl p-6 shadow-sm hover:shadow-lg transition-all duration-300 text-center flex flex-col items-center"
               >
                 {/* Avatar: Image if available, else Alphabet Avatar */}
                 {client.avatar ? (
@@ -338,12 +338,12 @@ const TrustSignalsSection: FC = () => {
                 )}
 
                 {/* Name */}
-                <p className="text-lg font-bold text-gray-900 mt-3">
+                <p className="text-lg font-bold text-white mt-3">
                   {client.name}
                 </p>
 
                 {/* Detail / xyz */}
-                <p className="text-sm text-gray-600 mt-1">
+                <p className="text-sm text-slate-300 mt-1">
                   {client.detail}
                 </p>
 
@@ -373,22 +373,22 @@ const TrustSignalsSection: FC = () => {
           </div>
         </div>
 
-        {/* Trust Indicators Grid */}
+        {/* Trust Indicators Grid - commented per homepage request
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
           {trustIndicators.map((item, index) => (
             <div
               key={index}
-              className="bg-white p-6 md:p-8 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-all duration-300 hover:border-blue-100"
+              className="bg-[#111C32] p-6 md:p-8 rounded-2xl shadow-sm border border-white/10 hover:shadow-md transition-all duration-300 hover:border-blue-500/40"
             >
               <div className="flex items-start space-x-4">
                 <div className="flex-shrink-0 w-12 h-12 bg-blue-50 rounded-xl flex items-center justify-center text-blue-600">
                   {item.icon}
                 </div>
                 <div>
-                  <h3 className="text-xl font-bold text-gray-900 mb-2">
+                  <h3 className="text-xl font-bold text-white mb-2">
                     {item.title}
                   </h3>
-                  <p className="text-gray-600 leading-relaxed">
+                  <p className="text-slate-300 leading-relaxed">
                     {item.description}
                   </p>
                 </div>
@@ -396,6 +396,7 @@ const TrustSignalsSection: FC = () => {
             </div>
           ))}
         </div>
+        */}
 
         {/* Stats Section */}
         <div className="mt-16 rounded-xl border-t border-gray-200 bg-gradient-to-r from-sky-950 via-sky-700 to-sky-600 p-5 pt-8 text-white sm:p-8 sm:pt-10 md:mt-20">

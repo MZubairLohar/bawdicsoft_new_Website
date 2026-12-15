@@ -162,70 +162,89 @@ interface footerProps {}
 
 const Footer: FC<footerProps> = () => {
   return (
-    <div className="py-12 bg-gradient-to-r from-sky-950 via-sky-700 via-30% to-sky-600 to-70%">
-      <div className="flex justify-center items-center">
-        <div className="max-w-7xl flex flex-col justify-center gap-4 items-center px-5 text-center">
-          {/* Logo Section */}
-          <div className="mb-2 flex flex-col gap-3 items-center">
-            <a href="/" className="flex items-center justify-center">
-              <Image
-                src={logo}
-                className="h-10 w-10 md:h-12 md:w-12"
-                alt="BawdicSoft Logo"
-              />
-              <span className="self-center text-2xl md:text-3xl font-bold text-white pl-2">
-                BawdicSoft
-              </span>
-            </a>
-
-            {/* Updated Taglines */}
-            <p className="text-sm md:text-base font-semibold text-gray-100">
-              AI Development | Blockchain | SaaS and Mobile MVPs
+    <footer className="bg-[#0B1530] px-5 pb-8 pt-14 text-slate-300 sm:px-8 lg:px-12 lg:pt-16">
+      <div className="mx-auto max-w-[1240px]">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.7fr_.8fr_.8fr_.9fr] lg:gap-12">
+          <div>
+            <Link href="/" className="flex items-center gap-2">
+              <Image src={logo} width={26} height={26} alt="BawdicSoft" className="h-7 w-7 brightness-0 invert" />
+              <span className="text-[20px] font-bold tracking-tight text-white">BawdicSoft</span>
+            </Link>
+            <p className="mt-4 max-w-[330px] text-[13px] leading-6 text-slate-300">
+              AI, blockchain and SaaS engineering for founders and businesses worldwide.
+              Based in Karachi, Pakistan.
             </p>
-            <p className="text-xs md:text-sm text-gray-200">
-              Karachi, Pakistan | Working with founders worldwide
-            </p>
+            <div className="mt-5 flex items-center gap-2">
+              <Link
+                href="https://www.linkedin.com/company/bawdicsoft"
+                target="_blank"
+                aria-label="LinkedIn"
+                className="flex h-9 w-9 items-center justify-center rounded-md border border-white/20 text-[13px] font-bold text-slate-300 transition hover:border-blue-600 hover:bg-blue-600 hover:text-white"
+              >
+                in
+              </Link>
+              <Link
+                href="https://twitter.com/BawdicSoft"
+                target="_blank"
+                aria-label="X"
+                className="flex h-9 w-9 items-center justify-center rounded-md border border-white/20 text-[13px] font-bold text-slate-300 transition hover:border-blue-600 hover:bg-blue-600 hover:text-white"
+              >
+                X
+              </Link>
+              <Link
+                href="https://www.facebook.com/BawdicSoftPvtLtd"
+                target="_blank"
+                aria-label="Facebook"
+                className="flex h-9 w-9 items-center justify-center rounded-md border border-white/20 text-[14px] font-bold text-slate-300 transition hover:border-blue-600 hover:bg-blue-600 hover:text-white"
+              >
+                f
+              </Link>
+              <Link
+                href="https://wa.me/+923178866631"
+                target="_blank"
+                aria-label="WhatsApp"
+                className="flex h-9 w-9 items-center justify-center rounded-md border border-white/20 text-slate-300 transition hover:border-blue-600 hover:bg-blue-600 hover:text-white"
+              >
+                <FaWhatsapp className="text-[16px]" />
+              </Link>
+            </div>
           </div>
 
-          {/* Social Icons - Circular Outlined Style */}
-          <div className="flex justify-center flex-wrap gap-4 py-4">
-            <Link
-              href="https://wa.me/+923178866631"
-              target="_blank"
-              className="w-10 h-10 rounded-full border border-gray-300 flex items-center justify-center hover:bg-white/10 transition-colors"
-            >
-              <FaWhatsapp className="text-gray-100 text-lg" />
-            </Link>
-            <Link
-              href="https://www.linkedin.com/company/bawdicsoft"
-              target="_blank"
-              className="w-10 h-10 rounded-full border border-gray-300 flex items-center justify-center hover:bg-white/10 transition-colors"
-            >
-              <FaLinkedin className="text-gray-100 text-lg" />
-            </Link>
-            <Link
-              href="https://twitter.com/BawdicSoft"
-              target="_blank"
-              className="w-10 h-10 rounded-full border border-gray-300 flex items-center justify-center hover:bg-white/10 transition-colors"
-            >
-              <FaXTwitter className="text-gray-100 text-lg" />
-            </Link>
-            <Link
-              href="https://www.facebook.com/BawdicSoftPvtLtd"
-              target="_blank"
-              className="w-10 h-10 rounded-full border border-gray-300 flex items-center justify-center hover:bg-white/10 transition-colors"
-            >
-              <MdFacebook className="text-gray-100 text-xl" />
-            </Link>
-          </div>
+          <nav aria-label="Services">
+            <h2 className="text-[13px] font-bold text-white">Services</h2>
+            <div className="mt-4 grid gap-3 text-[13px]">
+              <Link href="/" className="transition hover:text-blue-600">AI &amp; automation</Link>
+              <Link href="/" className="transition hover:text-blue-600">Blockchain &amp; Web3</Link>
+              <Link href="/" className="transition hover:text-blue-600">SaaS &amp; MVP</Link>
+            </div>
+          </nav>
 
-          {/* Copyright */}
-          <p className="text-xs md:text-sm text-gray-300 mt-2">
-            © {new Date().getFullYear()} BawdicSoft. All rights reserved.
-          </p>
+          <nav aria-label="Company">
+            <h2 className="text-[13px] font-bold text-white">Company</h2>
+            <div className="mt-4 grid gap-3 text-[13px]">
+              <Link href="/about-us" className="transition hover:text-blue-600">About</Link>
+              <Link href="/portfolio" className="transition hover:text-blue-600">Portfolio</Link>
+              <Link href="/" className="transition hover:text-blue-600">Insights</Link>
+              <Link href="/" className="transition hover:text-blue-600">Contact</Link>
+            </div>
+          </nav>
+
+          <div>
+            <h2 className="text-[13px] font-bold text-white">Contact</h2>
+            <div className="mt-4 grid gap-3 text-[13px]">
+              <a href="mailto:info@bawdicsoft.com" className="transition hover:text-blue-600">info@bawdicsoft.com</a>
+              <a href="tel:+923178866631" className="transition hover:text-blue-600">+92 317 8866631</a>
+              <span className="leading-5">Pakistan, Karachi</span>
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-12 flex flex-col gap-3 border-t border-white/15 pt-5 text-[11px] text-slate-300 sm:flex-row sm:items-center sm:justify-between">
+          <p>© {new Date().getFullYear()} BawdicSoft LLC Pvt. Ltd. All rights reserved.</p>
+          <p>ISO 27001 certified · NDA on every project</p>
         </div>
       </div>
-    </div>
+    </footer>
   );
 };
 

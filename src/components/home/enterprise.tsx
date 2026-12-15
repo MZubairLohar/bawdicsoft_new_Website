@@ -272,7 +272,7 @@ const EnterprisePainPointsSection: FC = () => {
   ];
 
   return (
-    <section className="py-16 md:py-24 bg-gray-900 text-white">
+    <section className="py-16 md:py-24 bg-[#0B1530] text-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Title and Introduction */}
         <div className="text-center mb-12 md:mb-16">
