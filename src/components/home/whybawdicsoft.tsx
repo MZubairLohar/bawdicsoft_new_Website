@@ -1048,9 +1048,9 @@ const WhyBawdicSoftSection: FC = () => {
                 }}
                 transition={{ type: "spring", stiffness: 260, damping: 28 }}
                 className={`absolute top-0 w-full sm:w-[85%] md:w-[60%] h-full rounded-[2rem] overflow-hidden cursor-pointer ${
-                  isActive
-                    ? "shadow-[0_20px_60px_-15px_rgba(0,0,0,0.3)] ring-1 ring-black/5"
-                    : "shadow-[0_10px_30px_-10px_rgba(0,0,0,0.1)] grayscale-[30%]"
+                 isActive
+  ? "shadow-[0_25px_80px_-20px_rgba(0,0,0,0.65)] ring-1 ring-blue-400/20"
+  : "shadow-[0_15px_45px_-15px_rgba(0,0,0,0.45)] grayscale-[15%]"
                 }`}
                 onClick={() => !isActive && setActiveIndex(index)}
               >
@@ -1059,7 +1059,7 @@ const WhyBawdicSoftSection: FC = () => {
                   <div
                     className={`w-10 h-10 rounded-full flex items-center justify-center text-xs font-bold backdrop-blur-md border ${
                       isActive
-                        ? "bg-white/90 text-gray-900 border-white/50 shadow-sm"
+                        ? "bg-white/[0.08] text-white border-white/20 shadow-[0_8px_25px_rgba(0,0,0,0.25)]"
                         : "bg-white/50 text-gray-500 border-gray-200"
                     }`}
                   >
@@ -1070,11 +1070,13 @@ const WhyBawdicSoftSection: FC = () => {
                 {/* Top Section (White/Glass) */}
                 <div
                   className={`absolute top-0 left-0 right-0 h-[45%] flex flex-col items-center justify-center z-10 rounded-b-[2.5rem] transition-colors duration-500 ${
-                    isActive ? "bg-[#111C32] border border-white/10" : "bg-[#111C32]/70 border border-white/5"
+                   isActive
+  ? "bg-[#162844] border border-white/[0.12] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
+  : "bg-[#0F1C31]/90 border border-white/[0.06]"
                   }`}
                 >
                   <div
-                    className={`mb-3 transition-colors duration-300 ${isActive ? "text-blue-600" : "text-gray-400"}`}
+                    className={`mb-3 transition-colors duration-300 ${isActive ? "text-blue-400" : "text-slate-500"}`}
                   >
                     {advantage.icon}
                   </div>
@@ -1086,7 +1088,7 @@ const WhyBawdicSoftSection: FC = () => {
                 </div>
 
                 {/* Bottom Dark Section (#111827) */}
-                <div className="absolute bottom-0 left-0 right-0 h-[65%] bg-[#111827] z-20 flex flex-col justify-end p-6 md:p-8 rounded-t-[2.5rem] shadow-[inset_0_4px_20px_rgba(0,0,0,0.2)]">
+                <div className="absolute bottom-0 left-0 right-0 h-[65%] bg-[#101D34] z-20 flex flex-col justify-end p-6 md:p-8 rounded-t-[2.5rem] border-t border-white/[0.08] shadow-[inset_0_1px_0_rgba(255,255,255,0.05),0_-20px_50px_rgba(0,0,0,0.18)]">
                   <div className="flex flex-col h-full justify-end">
                     <p
                       className={`text-center text-xs md:text-sm mb-6 transition-colors duration-300 ${isActive ? "text-gray-300" : "text-gray-500"}`}

@@ -325,11 +325,11 @@ const SecurityComplianceSection: FC = () => {
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center mb-8 sm:mb-10 animate-fade-in opacity-0">
-          <div className="inline-flex items-center px-3 py-1.5 rounded-full bg-white/5 border border-white/10 mb-4">
+          {/* <div className="inline-flex items-center px-3 py-1.5 rounded-full bg-white/5 border border-white/10 mb-4">
             <span className="text-[10px] sm:text-xs font-bold text-blue-400 uppercase tracking-widest">
               Security first
             </span>
-          </div>
+          </div> */}
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold mb-3">
             Security You Can <span className="text-blue-500">Rely On</span>
           </h2>

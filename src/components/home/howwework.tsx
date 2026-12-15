@@ -425,16 +425,16 @@ const HowWeWorkSection: FC = () => {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center mb-8 md:mb-10">
-          <div className="inline-flex items-center px-3 sm:px-4 py-1.5 sm:py-2 rounded-full bg-blue-50 mb-3 sm:mb-4">
+          {/* <div className="inline-flex items-center px-3 sm:px-4 py-1.5 sm:py-2 rounded-full bg-blue-50 mb-3 sm:mb-4">
             <span className="text-[10px] sm:text-xs font-bold text-blue-600 uppercase tracking-widest">
               Our Process
             </span>
-          </div>
+          </div> */}
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold mb-3">
-            From Idea to Launch in{" "}
+            From Idea to Launch In{" "}
             <span className="text-blue-600">Three Steps</span>
           </h2>
-          <p className="text-[16px] sm:text-[12px] md:text-[16px] text-slate-300 max-w-2xl mx-auto px-2">
+          <p className="text-[14px] sm:text-[12px] md:text-[16px] text-slate-300 max-w-2xl mx-auto px-2">
             A clear process, so you always know what happens next.
           </p>
         </div>
