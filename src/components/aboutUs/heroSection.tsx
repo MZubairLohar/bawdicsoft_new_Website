@@ -1,3 +1,4 @@
+//About Us
 import React, { FC, ReactNode, MouseEvent } from "react";
 import HerSectionimg from "../../../public/images/aboutImages/aboutusHerosectionImg.jpg";
 import { StaticImageData } from "next/image";

@@ -7,59 +7,59 @@ import ServiceDetailPage, {
 const blockchainServices: ServiceDetail[] = [
   {
     slug: "token",
-    title: "Launch a token and the community that governs it.",
+    title: "Launch A Token And The Community That Governs It.",
     description:
       "Token design, smart contracts and DAO voting, built and tested as one system.",
     bestFor: "Founders launching a token or community-owned project.",
     included: [
-      "Token design and supply rules",
-      "Smart contracts for the token and treasury",
-      "DAO voting and proposals",
-      "Launch support",
+      "Token Design And Supply Rules",
+      "Smart Contracts For The Token And Treasury",
+      "DAO Voting And Proposals",
+      "Launch Support",
     ],
     project: {
       name: "AGUA",
-      description: "Gold and silver backed token with a DAO.",
+      description: "Gold And Silver Backed Token With A DAO.",
       image: "/assets/agua-project-preview.png",
     },
   },
   {
     slug: "defi",
-    title: "DeFi products with the front end people actually use.",
+    title: "DeFi Products With The Front end People Actually Use.",
     description:
       "Staking, yield and swap platforms, with the dashboards your users need to trust them.",
     bestFor: "Teams building financial products on-chain.",
     included: [
-      "Staking and reward contracts",
-      "Swap and liquidity interfaces",
-      "User and admin dashboards",
-      "Testing before launch",
+      "Staking And Reward Contracts",
+      "Swap And Liquidity Interfaces",
+      "User And Admin Dashboards",
+      "Testing Before Launch",
     ],
   },
   {
     slug: "wallet",
-    title: "Wallets and payment flows that move money on-chain.",
+    title: "Wallets And Payment Flows That Move Money On-Chain.",
     description:
       "Wallet features, transfers and settlement flows, connected to the rest of your product.",
     bestFor: "Fintech and remittance founders.",
     included: [
-      "Wallet creation and connection",
-      "Transfers and payment flows",
-      "Settlement and reconciliation views",
-      "Payments API for your app",
+      "Wallet Creation And Connection",
+      "Transfers And Payment Flows",
+      "Settlement And Reconciliation Views",
+      "Payments API For Your App",
     ],
   },
   {
     slug: "contracts",
-    title: "Smart contracts written, tested and ready to deploy.",
+    title: "Smart Contracts Written, Tested And Ready To Deploy.",
     description:
       "Contracts built with automated tests and a deployment plan, prepared for an independent audit.",
     bestFor: "Any project that puts logic or funds on-chain.",
     included: [
-      "Contract development",
-      "Automated testing",
-      "Deployment scripts",
-      "Audit preparation",
+      "Contract Development",
+      "Automated Testing",
+      "Deployment Scripts",
+      "Audit Preparation",
     ],
   },
 ];

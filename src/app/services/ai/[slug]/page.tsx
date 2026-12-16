@@ -1,3 +1,4 @@
+//AI Page1
 import type { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
 import ServiceDetailPage, {
@@ -7,15 +8,15 @@ import ServiceDetailPage, {
 const aiServices: ServiceDetail[] = [
   {
     slug: "custom",
-    title: "AI products built around your idea, not a template.",
+    title: "AI Products Built Around Your Idea, Not A Template.",
     description:
       "We take an idea from scoping to a working AI product, including the model choices, the data and the interface.",
     bestFor: "Founders adding AI to a new or existing product.",
     included: [
-      "Scoping and AI feasibility check",
-      "LLM integration with the leading model providers",
-      "Answers grounded in your own documents and data",
-      "Admin screen and usage tracking",
+      "Scoping And AI Feasibility Check",
+      "LLM Integration With The Leading Model Providers",
+      "Answers Grounded In Your Own Documents And Data",
+      "Admin Screen And Usage Tracking",
     ],
     project: {
       name: "HoloVox",
@@ -25,28 +26,28 @@ const aiServices: ServiceDetail[] = [
   },
   {
     slug: "agents",
-    title: "AI agents that do the repetitive work for you.",
+    title: "AI Agents That Do The Repetitive Work For You.",
     description:
       "Agents that talk to customers, qualify leads and run routine tasks, with a clean handoff to your team.",
     bestFor: "Teams who lose time on sales follow-up and support.",
     included: [
-      "Lead capture and qualification",
-      "Support answers from your knowledge base",
-      "Connections to CRM, email and WhatsApp",
-      "Human handoff when the agent is unsure",
+      "Lead Capture And Qualification",
+      "Support Answers From Your Knowledge Base",
+      "Connections To CRM, Email And WhatsApp",
+      "Human Handoff When The Agent Is Unsure",
     ],
   },
   {
     slug: "chat",
-    title: "Chat and voice assistants your users will actually talk to.",
+    title: "Chat And Voice Assistants Your Users Will Actually Talk To.",
     description:
       "Website and messaging chatbots, plus real-time voice conversations for products where talking beats typing.",
     bestFor: "Products that need guided conversations or coaching.",
     included: [
-      "Website and WhatsApp chatbots",
-      "Real-time voice conversations",
-      "Multiple languages",
-      "Transcripts and summaries",
+      "Website And WhatsApp Chatbots",
+      "Real-time Voice Conversations",
+      "Multiple Languages",
+      "Transcripts And Summaries",
     ],
     project: {
       name: "HoloVox",
@@ -56,15 +57,15 @@ const aiServices: ServiceDetail[] = [
   },
   {
     slug: "ml-nlp",
-    title: "Models that make sense of your data.",
+    title: "Models That Make Sense Of Your Data.",
     description:
       "Practical machine learning and language processing, built into your product and its data pipeline.",
     bestFor: "Products with a lot of text or user data.",
     included: [
-      "Text classification and summaries",
-      "Semantic search",
-      "Scoring and recommendation models",
-      "Data pipelines and monitoring",
+      "Text Classification And Summaries",
+      "Semantic Search",
+      "Scoring And Recommendation Models",
+      "Data Pipelines And Monitoring",
     ],
   },
 ];

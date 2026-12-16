@@ -213,9 +213,9 @@ const Footer: FC<footerProps> = () => {
           <nav aria-label="Services">
             <h2 className="text-[13px] font-bold text-white">Services</h2>
             <div className="mt-4 grid gap-3 text-[13px]">
-              <Link href="/" className="transition hover:text-blue-600">AI &amp; automation</Link>
-              <Link href="/" className="transition hover:text-blue-600">Blockchain &amp; Web3</Link>
-              <Link href="/" className="transition hover:text-blue-600">SaaS &amp; MVP</Link>
+              <Link href="/services/ai/custom" className="transition hover:text-blue-600">AI &amp; automation</Link>
+              <Link href="/services/blockchain/token" className="transition hover:text-blue-600">Blockchain &amp; Web3</Link>
+              <Link  href="/services/saas/mvp" className="transition hover:text-blue-600">SaaS &amp; MVP</Link>
             </div>
           </nav>
 
@@ -224,8 +224,8 @@ const Footer: FC<footerProps> = () => {
             <div className="mt-4 grid gap-3 text-[13px]">
               <Link href="/about-us" className="transition hover:text-blue-600">About</Link>
               <Link href="/portfolio" className="transition hover:text-blue-600">Portfolio</Link>
-              <Link href="/" className="transition hover:text-blue-600">Insights</Link>
-              <Link href="/" className="transition hover:text-blue-600">Contact</Link>
+              {/* <Link href="/" className="transition hover:text-blue-600">Insights</Link> */}
+              <Link href="/contact-us" className="transition hover:text-blue-600">Contact</Link>
             </div>
           </nav>
 

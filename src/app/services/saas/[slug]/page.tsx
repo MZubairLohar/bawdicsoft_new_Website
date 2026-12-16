@@ -7,15 +7,15 @@ import ServiceDetailPage, {
 const saasServices: ServiceDetail[] = [
   {
     slug: "mvp",
-    title: "The smallest product that proves your idea, launched fast.",
+    title: "The Smallest Product That Proves Your Idea, Launched Fast.",
     description:
       "We build the core of your SaaS: sign-in, the main feature, billing and an admin view. Then you find your first users.",
     bestFor: "Founders validating a SaaS idea.",
     included: [
-      "Scope cut to the essentials",
-      "Sign-in, roles and billing",
-      "Admin panel",
-      "Launch and first-user support",
+      "Scope Cut To The Essentials",
+      "Sign-in, Roles And Billing",
+      "Admin Panel",
+      "Launch And First-user Support",
     ],
     project: {
       name: "Hashfor",
@@ -26,41 +26,41 @@ const saasServices: ServiceDetail[] = [
   },
   {
     slug: "web",
-    title: "Web apps built to grow with you.",
+    title: "Web Apps Built To Grow With You.",
     description:
       "Full-stack web applications with a clean API, a responsive interface and room to scale.",
     bestFor: "Businesses that need a custom web product.",
     included: [
-      "Front end and back end",
-      "APIs and integrations",
-      "Responsive on every screen",
-      "Hosting and deployment",
+      "Front end And Back end",
+      "APIs And Integrations",
+      "Responsive On Every Screen",
+      "Hosting And Deployment",
     ],
   },
   {
     slug: "mobile",
-    title: "Mobile apps for iOS and Android.",
+    title: "Mobile Apps For IOS And Android.",
     description:
       "Apps for both stores from one codebase where it fits, connected to your back end.",
     bestFor: "Founders who need a mobile product.",
     included: [
-      "iOS and Android from one codebase where it fits",
-      "Push notifications",
-      "Back end and API",
-      "App store submission",
+      "IOS And Android From One Codebase Where It Fits",
+      "Push Notifications",
+      "Back end And API",
+      "App Store Submission",
     ],
   },
   {
     slug: "dashboard",
-    title: "Dashboards and admin panels your team will use daily.",
+    title: "Dashboards And Admin Panels Your Team Will Use Daily.",
     description:
       "Clear views of your data, with the controls your team needs to run the product.",
     bestFor: "Teams who run on spreadsheets today.",
     included: [
-      "Charts and reports",
-      "Roles and permissions",
-      "Search, filters and exports",
-      "Connections to your data sources",
+      "Charts And Reports",
+      "Roles And Permissions",
+      "Search, Filters And Exports",
+      "Connections To Your Data Sources",
     ],
     project: {
       name: "Hashfor",
