@@ -159,7 +159,7 @@ const HeroSection = () => {
               src={HerSectionimg}
               alt="BawdicSoft team"
               priority
-              className="h-[260px] w-full rounded-[18px] object-cover sm:h-[320px] lg:h-[370px]"
+              className="h-[260px] w-full rounded-[18px] object-cover grayscale sm:h-[320px] lg:h-[370px]"
             />
           </div>
         </motion.div>
