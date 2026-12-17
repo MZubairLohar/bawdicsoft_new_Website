@@ -14,6 +14,7 @@ export default function ChatInput({
   placeholder = 'Type a message...',
 }: Props) {
   const [value, setValue] = useState('');
+  const canSend = value.trim().length > 0 && !disabled;
 
   const handleSend = () => {
     const trimmed = value.trim();
@@ -30,79 +31,35 @@ export default function ChatInput({
   };
 
   return (
-    <>
+    <div className="ci">
       <style>{`
-        .bs-input-shell { transition: border-color 0.2s ease, box-shadow 0.2s ease; }
-        .bs-input-shell:focus-within { border-color: #8FB0F3 !important; box-shadow: 0 0 0 3px rgba(37,99,235,0.08), 0 5px 14px rgba(17,47,111,0.06) !important; }
-        .bs-send-btn { transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease; }
-        .bs-send-btn:not(:disabled):hover { transform: translateY(-1px); box-shadow: 0 5px 12px rgba(37,99,235,0.3); }
+        .ci { flex-shrink: 0; background: #0F2644; padding: 8px 12px calc(12px + env(safe-area-inset-bottom, 0px)); }
+        .ci-box { display: flex; align-items: center; gap: 8px; padding: 5px 5px 5px 16px; background: #0B1530;
+                  border: 1px solid rgba(255,255,255,.18); border-radius: 999px; }
+        .ci-box:focus-within { border-color: rgba(255,255,255,.6); }
+        .ci input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: #fff; font-size: 16px; padding: 7px 0; }
+        .ci input::placeholder { color: rgba(255,255,255,.55); font-size: 13.5px; }
+        .ci button { display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; flex-shrink: 0;
+                     padding: 0; border: 0; border-radius: 50%; background: #143B5E; color: #fff; cursor: pointer; }
+        .ci button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+        .ci button:disabled { opacity: .5; cursor: not-allowed; }
       `}</style>
-      <div style={{ padding: '8px 11px 6px', background: '#F6F8FF', flexShrink: 0 }}>
-        <div
-          className="bs-input-shell"
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: 8,
-            padding: '4px 5px 4px 14px',
-            border: '1px solid #DCE5F5',
-            borderRadius: 999,
-            background: '#FFFFFF',
-            boxShadow: '0 3px 10px rgba(23,58,125,0.055)',
-          }}
-        >
-          <input
-            type="text"
-            value={value}
-            onChange={(e) => setValue(e.target.value)}
-            onKeyDown={onKeyDown}
-            placeholder={placeholder}
-            disabled={disabled}
-            aria-label={placeholder}
-            style={{
-              flex: 1,
-              minWidth: 0,
-              border: 'none',
-              outline: 'none',
-              fontSize: 12.5,
-              padding: '7px 0',
-              color: '#172B4D',
-              background: 'transparent',
-            }}
-          />
-          <button
-            className="bs-send-btn"
-            onClick={handleSend}
-            disabled={disabled || !value.trim()}
-            aria-label="Send message"
-            style={{
-              width: 34,
-              height: 34,
-              flexShrink: 0,
-              borderRadius: '50%',
-              border: 'none',
-              background: value.trim() && !disabled ? 'linear-gradient(145deg, #1E59D8, #2875F2)' : '#B8C6DF',
-              color: '#FFFFFF',
-              cursor: value.trim() && !disabled ? 'pointer' : 'not-allowed',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              boxShadow: value.trim() && !disabled ? '0 3px 8px rgba(37,99,235,0.22)' : 'none',
-            }}
-          >
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path
-                d="M4 12L20 4L14 20L12 13L4 12Z"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinejoin="round"
-                strokeLinecap="round"
-                fill="none"
-              />
-            </svg>
-          </button>
-        </div>
+      <div className="ci-box">
+        <input
+          type="text"
+          value={value}
+          onChange={(e) => setValue(e.target.value)}
+          onKeyDown={onKeyDown}
+          placeholder={placeholder}
+          disabled={disabled}
+          aria-label={placeholder}
+        />
+        <button type="button" onClick={handleSend} disabled={!canSend} aria-label="Send message">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7Z" />
+          </svg>
+        </button>
       </div>
-    </>
+    </div>
   );
 }
