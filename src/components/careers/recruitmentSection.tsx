@@ -1,184 +1,191 @@
-import React, { FC, ReactNode, MouseEvent } from "react";
-import HerSectionimg from "../../../public/images/aboutusImg.webp";
-import Image, { StaticImageData } from "next/image";
-interface recruitmentSectionProps {}
-type heroImg = {
-  img: StaticImageData;
-};
-const data: heroImg = { img: HerSectionimg };
-const RecruitmentSection: FC<recruitmentSectionProps> = () => {
+"use client";
+
+import { motion, useReducedMotion } from "framer-motion";
+import { Briefcase, FileText, Users } from "lucide-react";
+import { useState } from "react";
+
+const RecruitmentSection = () => {
+  const reduceMotion = useReducedMotion();
+  const [activeStep, setActiveStep] = useState(0);
+  const steps = [
+    {
+      icon: FileText,
+      title: "Application",
+      text: "Submit your resume and a cover letter highlighting your skills and passion for technology. Our team reviews applications carefully to identify candidates who align with our vision and values.",
+    },
+    {
+      icon: Users,
+      title: "Interview",
+      text: "If shortlisted, you’ll participate in a series of interviews, including technical assessments and discussions with our team. This is your chance to showcase your expertise and learn more about BawdicSoft.",
+    },
+    {
+      icon: Briefcase,
+      title: "Onboarding",
+      text: "Once selected, our comprehensive onboarding process ensures you integrate seamlessly into our team. You’ll receive training, resources, and support to kickstart your journey with BawdicSoft.",
+    },
+  ];
+
   return (
-    <section className="flex justify-center items-center flex-col py-10 md:py-20  ">
-      <div className="px-4 pb-2 md:pb-5 lg:pb-10">
-        <h1 className="mb-4 text-center text text-2xl md::text-4xl font-bold tracking-tight leading-none  md:text-5xl lg:text-6xl ">
-          Our Recruitment Process
-        </h1>
-        <p className="text-gray-800 text-center text-sm md:text-lg max-w-5xl pb-4 md:pb-0 ">
-          We’ve designed a streamlined hiring process to ensure a smooth and
-          transparent experience for our candidates:
-        </p>
-      </div>
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-5 max-w-7xl px-5 md:px-10">
-        <div className="text-center border bg-white p-8 md:p-14 rounded-3xl flex flex-col justify-start items-center gap-4">
-          <svg
-            className="fill-current"
-            height="50px"
-            width="50px"
-            version="1.1"
-            id="Capa_1"
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 204.376 204.376"
-          >
-            <defs>
-              <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop
-                  offset="0%"
-                  style={{ stopColor: "#082f49", stopOpacity: 1 }}
-                />
-                <stop
-                  offset="30%"
-                  style={{ stopColor: "#0369a1", stopOpacity: 1 }}
-                />
-                <stop
-                  offset="70%"
-                  style={{ stopColor: "#0284c7", stopOpacity: 1 }}
-                />
-              </linearGradient>
-            </defs>
-            <path
-              fill="url(#gradient)"
-              d="M171.247,204.376c2.484,0,4.5-2.015,4.5-4.5V61.35h-51.744c-7.502,0-13.605-6.107-13.605-13.614V0H33.13
-	c-2.485,0-4.5,2.015-4.5,4.5v195.376c0,2.485,2.015,4.5,4.5,4.5H171.247z M74.999,94.627h79.5v10h-79.5V94.627z M74.999,119.627
-	h79.5v10h-79.5V119.627z M74.999,144.626h79.5v10h-79.5V144.626z M57.999,92.627c3.865,0,7,3.134,7,7s-3.135,7-7,7s-7-3.134-7-7
-	S54.134,92.627,57.999,92.627z M57.999,117.627c3.865,0,7,3.134,7,7s-3.135,7-7,7s-7-3.134-7-7S54.134,117.627,57.999,117.627z
-	 M57.999,142.626c3.865,0,7,3.134,7,7c0,3.866-3.135,7-7,7s-7-3.134-7-7C50.999,145.761,54.134,142.626,57.999,142.626z
-	 M120.397,47.736V10.396l43.802,40.953h-40.196C122.014,51.35,120.397,49.729,120.397,47.736z"
+    <section className="border-y border-white/10 bg-[#0B1530] px-5 py-16 text-white sm:px-8 sm:py-20 lg:px-12 lg:py-24">
+      <div className="mx-auto max-w-[1240px]">
+        <motion.div
+          initial={reduceMotion ? false : { opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.55, ease: [0.2, 0, 0, 1] }}
+          className="mx-auto max-w-3xl text-center"
+        >
+          <h2 className="text-balance text-[26px] font-bold leading-tight tracking-[-0.035em] sm:text-[36px]">
+            Our Recruitment Process
+          </h2>
+          <p className="mt-4 text-[16px] leading-7 text-slate-300">
+            We’ve designed a streamlined hiring process to ensure a smooth and
+            transparent experience for our candidates:
+          </p>
+        </motion.div>
+
+        <div className="relative mt-12 hidden md:block">
+          <div className="pointer-events-none absolute inset-x-[16.66%] top-[127px]">
+            <motion.div
+              className="h-[6px] rounded-full bg-[#112D4E]"
+              style={{ transformOrigin: "left" }}
+              initial={reduceMotion ? false : { scaleX: 0 }}
+              whileInView={reduceMotion ? undefined : { scaleX: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 1, ease: "easeOut" }}
             />
-          </svg>
-          <h1 className="text-lg md:text-2xl lg:text-3xl  font-bold">
-            Application
-          </h1>
-          <p className="text-sm  md:text-base text-gray-700">
-            Submit your resume and a cover letter highlighting your skills and
-            passion for technology. Our team reviews applications carefully to
-            identify candidates who align with our vision and values.
-          </p>
+            <div className="absolute inset-x-0 top-1/2 h-px bg-[#143B5E]" />
+            {!reduceMotion && (
+              <motion.span
+                className="absolute top-1/2 h-2 w-2 -translate-y-1/2 rounded-full bg-white shadow-[0_0_12px_white]"
+                animate={{ left: ["0%", "100%"] }}
+                transition={{ duration: 7, repeat: Infinity, ease: "linear" }}
+              />
+            )}
+          </div>
+
+          <div className="relative grid grid-cols-3 gap-8">
+            {steps.map((step, index) => {
+              const Icon = step.icon;
+              const active = activeStep === index;
+              const up = index % 2 === 1;
+              return (
+                <div key={step.title} className="flex flex-col items-center">
+                  <div className="flex h-[115px] items-end justify-center pb-2">
+                    {up && (
+                      <motion.div
+                        initial={reduceMotion ? false : { opacity: 0, y: 16 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true, amount: 0.4 }}
+                        className={`max-w-[260px] text-center transition-all duration-300 ${active ? "scale-[1.03]" : ""}`}
+                      >
+                        <div className={`mb-2 inline-flex items-center gap-2 rounded-full border px-2.5 py-1 ${active ? "border-white/40 bg-white/10 text-white" : "border-white/10 bg-white/[0.03] text-white/45"}`}>
+                          <span className={`h-1.5 w-1.5 rounded-full ${active ? "bg-white shadow-[0_0_8px_white]" : "bg-white/30"}`} />
+                          <span className="text-[9px] font-bold tracking-[0.16em]">STEP {String(index + 1).padStart(2, "0")}</span>
+                        </div>
+                        <h3 className={`text-[15px] font-bold leading-snug ${active ? "text-white" : "text-white/90"}`}>{step.title}</h3>
+                        <p className={`mt-1.5 text-[13px] leading-5 ${active ? "text-white/80" : "text-white/60"}`}>{step.text}</p>
+                      </motion.div>
+                    )}
+                  </div>
+
+                  <div className="flex h-[180px] items-center justify-center">
+                    <motion.button
+                      type="button"
+                      aria-label={`Select step ${index + 1}: ${step.title}`}
+                      aria-pressed={active}
+                      onClick={() => setActiveStep(index)}
+                      initial={reduceMotion ? false : { opacity: 0, scale: 0.6 }}
+                      whileInView={{ opacity: 1, scale: 1 }}
+                      viewport={{ once: true, amount: 0.4 }}
+                      transition={{ duration: 0.5, delay: reduceMotion ? 0 : index * 0.12 }}
+                      whileHover={reduceMotion ? undefined : { scale: 1.08 }}
+                      whileTap={reduceMotion ? undefined : { scale: 0.96 }}
+                      className={`relative h-[100px] w-[100px] rounded-full outline-none transition-all duration-300 ${up ? "-translate-y-8" : "translate-y-8"} ${active ? "drop-shadow-[0_0_22px_rgba(255,255,255,0.3)]" : ""}`}
+                    >
+                      <svg viewBox="0 0 100 100" aria-hidden="true" className="absolute inset-0 h-full w-full">
+                        <circle cx="50" cy="50" r="47" fill="none" stroke={active ? "#195077" : "#143B5E"} strokeWidth={active ? "5" : "4"} />
+                        <circle cx="50" cy="50" r="47" fill="none" stroke="white" strokeWidth={active ? "6" : "5"} strokeLinecap="round" strokeDasharray={active ? "270 30" : "180 120"} />
+                      </svg>
+                      <div className={`absolute inset-[9%] flex items-center justify-center rounded-full text-white transition-all duration-300 ${active ? "bg-[#195077] ring-2 ring-white/70 shadow-[0_0_28px_rgba(25,80,119,0.65)]" : "bg-[#112D4E] ring-1 ring-[#143B5E] shadow-[0_12px_30px_rgba(0,0,0,.35)]"}`}>
+                        <Icon className="h-8 w-8" strokeWidth={1.6} aria-hidden="true" />
+                      </div>
+                      {active && <span className="absolute -right-1 -top-1 h-4 w-4 rounded-full border-2 border-[#0B1530] bg-white shadow-[0_0_12px_rgba(255,255,255,0.8)]" />}
+                    </motion.button>
+                  </div>
+
+                  <div className="flex h-[115px] items-start justify-center pt-2">
+                    {!up && (
+                      <motion.div
+                        initial={reduceMotion ? false : { opacity: 0, y: 16 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true, amount: 0.4 }}
+                        className={`max-w-[260px] text-center transition-all duration-300 ${active ? "scale-[1.03]" : ""}`}
+                      >
+                        <div className={`mb-2 inline-flex items-center gap-2 rounded-full border px-2.5 py-1 ${active ? "border-white/40 bg-white/10 text-white" : "border-white/10 bg-white/[0.03] text-white/45"}`}>
+                          <span className={`h-1.5 w-1.5 rounded-full ${active ? "bg-white shadow-[0_0_8px_white]" : "bg-white/30"}`} />
+                          <span className="text-[9px] font-bold tracking-[0.16em]">STEP {String(index + 1).padStart(2, "0")}</span>
+                        </div>
+                        <h3 className={`text-[15px] font-bold leading-snug ${active ? "text-white" : "text-white/90"}`}>{step.title}</h3>
+                        <p className={`mt-1.5 text-[13px] leading-5 ${active ? "text-white/80" : "text-white/60"}`}>{step.text}</p>
+                      </motion.div>
+                    )}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
         </div>
-        <div className="text-center border bg-white p-8 md:p-14 rounded-3xl flex flex-col justify-start items-center gap-4">
-          <svg
-            className="fill-current"
-            version="1.1"
-            id="Capa_1"
-            xmlns="http://www.w3.org/2000/svg"
-            width="50px"
-            height="50px"
-            viewBox="0 0 943.118 943.118"
-          >
-            <defs>
-              <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop
-                  offset="0%"
-                  style={{ stopColor: "#082f49", stopOpacity: 1 }}
-                />
-                <stop
-                  offset="30%"
-                  style={{ stopColor: "#0369a1", stopOpacity: 1 }}
-                />
-                <stop
-                  offset="70%"
-                  style={{ stopColor: "#0284c7", stopOpacity: 1 }}
-                />
-              </linearGradient>
-            </defs>
-            <g>
-              <g>
-                <g>
-                  <path
-                    fill="url(#gradient)"
-                    d="M54.182,670.915v189.128c0,11.047,8.955,20,20,20h362.347c-3.137-6.688-4.899-14.143-4.899-22.006V670.915H54.182z"
-                  />
-                  <path
-                    fill="url(#gradient)"
-                    d="M30,639.904h24.182h377.446V622.67v-24.418c0-0.229,0.007-0.456,0.009-0.685c0.107-15.218,3.8-29.6,10.277-42.337
-				c2.796-5.496,6.107-10.688,9.873-15.506c4.478-5.729,9.597-10.934,15.245-15.507c16.361-13.248,37.182-21.197,59.827-21.197
-				h22.555v-43.313c0-32.846-26.627-59.473-59.473-59.473h-53.809c-10.504,0-19.628,7.229-22.029,17.455l-25.013,106.529
-				l-3.642,15.507l-2.578,10.977c-0.36,1.538-0.785,3.049-1.271,4.528h-16.584c-0.183-5.188-0.711-10.367-1.577-15.506
-				c-0.148-0.892-0.306-1.779-0.476-2.666l-3.326-12.841l-19.571-75.542l15.62-34.473c2.965-6.545-1.82-13.968-9.006-13.968h-33.525
-				c-7.186,0-11.972,7.423-9.006,13.968l15.62,34.473l-20.313,75.542l-3.086,11.478c-0.268,1.339-0.506,2.683-0.728,4.029
-				c-0.848,5.14-1.36,10.317-1.527,15.506h-15.88c-0.484-1.48-0.909-2.99-1.271-4.528l-2.578-10.977l-3.641-15.508l-25.013-106.525
-				c-2.401-10.227-11.524-17.455-22.029-17.455h-53.808c-32.846,0-59.473,26.627-59.473,59.473v64.513v15.506v15.506H30
-				c-16.568,0-30,13.431-30,30v24.674C0,626.474,13.432,639.904,30,639.904z"
-                  />
-                  <path
-                    fill="url(#gradient)"
-                    d="M329.919,368.094c73.717,0,133.477-59.76,133.477-133.477V92.744c0-18.391-16.561-32.347-34.686-29.233
-				c-39.276,6.747-128.839,24.62-184.565,35.864c-27.752,5.599-47.704,29.986-47.704,58.297v76.946
-				C196.442,308.335,256.202,368.094,329.919,368.094z"
-                  />
-                  <path
-                    fill="url(#gradient)"
-                    d="M526.859,533.021c-10.345,0-20.121,2.418-28.812,6.703c-7.723,3.809-14.576,9.102-20.201,15.506
-				c-9.95,11.325-16.036,26.118-16.204,42.337c-0.002,0.229-0.017,0.455-0.017,0.685v24.418v17.234v15.505v15.506v187.122
-				c0,12.154,9.853,22.006,22.005,22.006h334.086h103.396c12.153,0,22.006-9.852,22.006-22.006V598.252
-				c0-31.565-22.422-57.893-52.209-63.928c-4.207-0.852-8.562-1.303-13.021-1.303H549.414H526.859L526.859,533.021z"
-                  />
-                  <path
-                    fill="url(#gradient)"
-                    d="M702.375,497.769c80.854,0,146.4-65.546,146.4-146.4v-84.396c0-31.052-21.886-57.8-52.322-63.941
-				c-61.123-12.332-159.355-31.935-202.434-39.336c-1.879-0.323-3.743-0.478-5.577-0.478c-17.574,0-32.468,14.276-32.468,32.542
-				v155.609C555.975,432.223,621.52,497.769,702.375,497.769z"
-                  />
-                </g>
-              </g>
-            </g>
-          </svg>
-          <h1 className="text-lg md:text-2xl lg:text-3xl font-bold">
-            Interview
-          </h1>
-          <p className="text-sm  md:text-base text-gray-700">
-            If shortlisted, you’ll participate in a series of interviews,
-            including technical assessments and discussions with our team. This
-            is your chance to showcase your expertise and learn more about
-            BawdicSoft.
-          </p>
-        </div>
-        <div className="text-center border bg-white p-8 md:p-14 rounded-3xl flex flex-col justify-start items-center gap-4">
-          <svg
-            className="fill-current"
-            width="50px"
-            height="50px"
-            viewBox="0 0 512 512"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <defs>
-              <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop
-                  offset="0%"
-                  style={{ stopColor: "#082f49", stopOpacity: 1 }}
-                />
-                <stop
-                  offset="30%"
-                  style={{ stopColor: "#0369a1", stopOpacity: 1 }}
-                />
-                <stop
-                  offset="70%"
-                  style={{ stopColor: "#0284c7", stopOpacity: 1 }}
-                />
-              </linearGradient>
-            </defs>
-            <path
-              d="M452,120h-76C376,53.726,322.274,0,256,0h0c-66.274,0-120,53.726-120,120H60c-33.137,0-60,26.863-60,60v272  c0,33.137,26.863,60,60,60h392c33.137,0,60-26.863,60-60V180C512,146.863,485.137,120,452,120z M256,60c33.137,0,60,26.863,60,60  H196C196,86.863,222.863,60,256,60z M402,260v20c0,16.569-13.431,30-30,30h0c-16.569,0-30-13.431-30-30v-20H170v20  c0,16.569-13.431,30-30,30h0c-16.569,0-30-13.431-30-30v-20c-16.569,0-30-13.431-30-30s13.431-30,30-30h292  c16.569,0,30,13.431,30,30S418.569,260,402,260z"
-              fill="url(#gradient)"
-            />
-          </svg>
-          <h1 className="text-lg md:text-2xl lg:text-3xl font-bold">
-            Onboarding
-          </h1>
-          <p className="text-sm  md:text-base text-gray-700">
-            Once selected, our comprehensive onboarding process ensures you
-            integrate seamlessly into our team. You’ll receive training,
-            resources, and support to kickstart your journey with BawdicSoft.
-          </p>
+
+        <div className="relative mx-auto mt-8 max-w-[560px] md:hidden">
+          <motion.div
+            className="absolute bottom-0 left-[35px] top-0 w-[5px] rounded-full bg-[#112D4E]"
+            style={{ transformOrigin: "top" }}
+            initial={reduceMotion ? false : { scaleY: 0 }}
+            whileInView={{ scaleY: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 1 }}
+          />
+          <ol className="relative flex flex-col gap-7">
+            {steps.map((step, index) => {
+              const Icon = step.icon;
+              const active = activeStep === index;
+              return (
+                <motion.li
+                  key={step.title}
+                  className="flex items-center gap-4"
+                  initial={reduceMotion ? false : { opacity: 0, x: -15 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ duration: 0.45, delay: reduceMotion ? 0 : index * 0.08 }}
+                >
+                  <motion.button
+                    type="button"
+                    onClick={() => setActiveStep(index)}
+                    aria-label={`Select step ${index + 1}: ${step.title}`}
+                    aria-pressed={active}
+                    className="relative h-[70px] w-[70px] shrink-0 rounded-full"
+                  >
+                    <svg viewBox="0 0 100 100" aria-hidden="true" className="absolute inset-0 h-full w-full">
+                      <circle cx="50" cy="50" r="47" fill="none" stroke={active ? "#195077" : "#143B5E"} strokeWidth="5" />
+                      <circle cx="50" cy="50" r="47" fill="none" stroke="white" strokeWidth="6" strokeLinecap="round" strokeDasharray={active ? "270 30" : "180 120"} />
+                    </svg>
+                    <div className={`absolute inset-[9%] flex items-center justify-center rounded-full text-white ${active ? "bg-[#195077]" : "bg-[#112D4E]"}`}>
+                      <Icon className="h-6 w-6" strokeWidth={1.6} aria-hidden="true" />
+                    </div>
+                  </motion.button>
+                  <div className={`max-w-[210px] text-left transition-all duration-300 ${active ? "scale-[1.03]" : ""}`}>
+                    <div className={`mb-2 inline-flex items-center gap-2 rounded-full border px-2.5 py-1 ${active ? "border-white/40 bg-white/10 text-white" : "border-white/10 bg-white/[0.03] text-white/45"}`}>
+                      <span className={`h-1.5 w-1.5 rounded-full ${active ? "bg-white" : "bg-white/30"}`} />
+                      <span className="text-[9px] font-bold tracking-[0.16em]">STEP {String(index + 1).padStart(2, "0")}</span>
+                    </div>
+                    <h3 className="text-[15px] font-bold leading-snug text-white">{step.title}</h3>
+                    <p className="mt-1.5 text-[13px] leading-5 text-white/60">{step.text}</p>
+                  </div>
+                </motion.li>
+              );
+            })}
+          </ol>
         </div>
       </div>
     </section>

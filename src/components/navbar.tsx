@@ -2092,6 +2092,10 @@ const Navbar: FC<NavbarProps> = () => {
         </Dialog.Panel>
       </Dialog>
     </header>
+    <ContactModal
+      isOpen={isModalOpen}
+      onClose={() => setIsModalOpen(false)}
+    />
     </>
   );
 };
