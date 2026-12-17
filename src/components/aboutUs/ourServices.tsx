@@ -108,7 +108,7 @@ const OurSevices: FC<ourSevicesProps> = () => {
             className="relative text-[36px] font-extrabold leading-tight tracking-[-0.035em] sm:text-[48px]"
           >
             Get in touch with us.
-          </motion.h4>
+          </motion.h4>-
           <motion.p
             {...reveal}
             transition={{ duration: 0.65, delay: reduceMotion ? 0 : 0.08, ease: [0.2, 0, 0, 1] }}
