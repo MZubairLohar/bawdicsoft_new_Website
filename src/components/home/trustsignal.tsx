@@ -14,6 +14,7 @@ const TrustSignalsSection: FC = () => {
       detail: "Agua",
       linkedin: "https://www.linkedin.com/in/martin-mobarak-b8b41033/",
       avatar: "/Martin.png", // ✅ image available
+      alt: "Martin Mobarak",
       initials: "",
       color: "",
     },
@@ -22,6 +23,7 @@ const TrustSignalsSection: FC = () => {
       detail: "AI stock analyst",
       linkedin: "https://www.linkedin.com/in/jaedin-falcone-528606152/",
       avatar: "/Jaedin.png", // ✅ image available
+      alt: "Jaedin Falcone",
       initials: "",
       color: "",
     },
@@ -30,6 +32,7 @@ const TrustSignalsSection: FC = () => {
       detail: "Holovox",
       linkedin: "https://www.linkedin.com/in/robert-douglas-scott-a0919134/",
       avatar: "/Robert.png", // ✅ image available
+      alt: "Robert Douglas Scott",
       initials: "",
       color: "",
     },
@@ -38,6 +41,7 @@ const TrustSignalsSection: FC = () => {
       detail: "Stock analyst",
       linkedin: "https://www.linkedin.com/in/vincent-esposito-aif%C2%AE-2213734/",
       avatar: "/Vincent.png", // ✅ image available
+      alt: "Vincent Esposito",
       initials: "",
       color: "",
     },
@@ -46,6 +50,7 @@ const TrustSignalsSection: FC = () => {
       detail: "Stock analyst",
       linkedin: "",
       avatar: "", // ❌ no image → alphabet avatar
+      alt: "Nick Zaryaki",
       initials: "NZ",
       color: "from-purple-500 to-indigo-600",
     },
@@ -54,6 +59,7 @@ const TrustSignalsSection: FC = () => {
       detail: "Smart Contract infrastructure",
       linkedin: "",
       avatar: "", // ❌ no image → alphabet avatar
+      alt: "Elvis de Oleo",
       initials: "EO",
       color: "from-rose-500 to-pink-600",
     },
