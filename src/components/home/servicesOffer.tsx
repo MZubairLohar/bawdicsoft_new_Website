@@ -28,7 +28,7 @@ const serviceGroups = [
     ],
   },
   {
-    name: "SaaS and Mobile",
+    name: "SaaS MVPs and Mobile applications",
     items: [
       ["SaaS MVP Development", "The smallest product that proves your idea.", "/services/saas/mvp"],
       ["Custom Web Apps", "Full-stack apps built to scale.", "/services/saas/web"],
@@ -204,7 +204,7 @@ const SevicesOffer = () => {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="mx-auto mt-5 max-w-2xl text-base leading-7 text-slate-300 md:text-lg"
           >
-            AI products, blockchain platforms and SaaS and mobile MVPs. Pick an area to see what we deliver.
+            AI products, Blockchain platforms and SaaS MVPs and Mobile Applications. Pick an area to see what we deliver.
           </motion.p>
 
           <motion.div

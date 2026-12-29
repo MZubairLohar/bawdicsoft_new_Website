@@ -15,19 +15,20 @@ const HeroRedesign: FC = () => {
 
         <div className="pointer-events-none absolute inset-0 opacity-[0.06] [background-image:linear-gradient(rgba(255,255,255,.8)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.8)_1px,transparent_1px)] [background-size:64px_64px]" />
 
-        <div className="relative mx-auto grid w-full max-w-[1500px] items-start gap-8 px-5 pt-10 pb-10 sm:gap-10 sm:px-8 sm:pt-10 sm:pb-10 lg:grid-cols-[1.15fr_.85fr] lg:gap-8 lg:px-10 lg:pt-20 lg:pb-20 xl:px-12">
+        <div className="relative mx-auto grid w-full max-w-[1500px] items-center gap-8 px-5 pt-10 pb-10 sm:gap-10 sm:px-8 sm:pt-10 sm:pb-10 lg:grid-cols-[1.15fr_.85fr] lg:gap-8 lg:px-10 lg:pt-20 lg:pb-20 xl:px-12">
           {/* Content */}
           <div className="relative z-10 max-w-[680px]">
-            <span className="mb-6 inline-flex items-center rounded-full border border-blue-300/25 bg-blue-300/10 px-3 py-1.5 text-[8px] font-semibold tracking-wide text-blue-100 sm:text-xs lg:text-sm">
+            {/* <span className="mb-6 inline-flex items-center rounded-full border border-blue-300/25 bg-blue-300/10 px-3 py-1.5 text-[8px] font-semibold tracking-wide text-blue-100 sm:text-xs lg:text-sm">
               AI · Blockchain · SaaS engineering partner
-            </span>
+            </span> */}
 
             <h1 className="max-w-[700px] text-[26px] font-extrabold leading-[1.06] tracking-[-0.035em] text-white [text-wrap:balance] sm:text-[32px] sm:leading-[1.04] lg:text-[40px] xl:text-[44px]">
-              We Build AI Solutions, Blockchain Platforms &amp; Scalable Software Products.
+              You bring the idea. We build the product.
             </h1>
-
+               
             <p className="mt-4 max-w-[610px] text-[14px] leading-6 text-slate-200 [text-wrap:pretty] sm:mt-5 sm:text-[15px] sm:leading-7 lg:text-[16px] lg:leading-7">
-              From intelligent automation and Web3 ecosystems to SaaS platforms and MVPs, we turn ambitious business ideas into production-ready technology.
+             BawdicSoft turn ambitious ideas into production-ready AI, blockchain, Web3 and SaaS products.
+              {/* From intelligent automation and Web3 ecosystems to SaaS platforms and MVPs, we turn ambitious business ideas into production-ready technology. */}
             </p>
 
             <div className="mt-5 mb-6 flex flex-row flex-wrap gap-2 sm:mt-6 sm:gap-2.5">
@@ -41,7 +42,7 @@ const HeroRedesign: FC = () => {
 
               <button
                 type="button"
-                onClick={() => router.push("/casestudies")}
+                onClick={() => router.push("/portfolio")}
                 className="inline-flex min-h-9 items-center justify-center rounded-lg border border-white/25 bg-white/[0.04] px-4 py-2 text-[13px] font-bold text-white backdrop-blur-sm transition hover:-translate-y-0.5 hover:bg-white/10 sm:min-h-10 sm:px-4.5 sm:text-[13px]"
               >
                 Explore Our Work
@@ -198,15 +199,15 @@ const HeroRedesign: FC = () => {
                 fill="#eff6ff"
               >
                 <text x="512" y="132">
-                  AI agents
+                  AI Automation
                 </text>
 
                 <text x="512" y="282">
-                  Smart contracts
+                  Blockchain
                 </text>
 
                 <text x="512" y="422">
-                  Your product
+                  SaaS & MVPs
                 </text>
               </g>
 
