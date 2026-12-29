@@ -248,7 +248,7 @@ export type ServiceDetail = {
 };
 
 const processSteps = [
-  ["Free call", "Tell us the idea. 15 minutes."],
+  ["Free call", "Tell us the idea. 30 minutes."],
   ["Scope and quote", "Fixed scope, fixed price."],
   ["Build", "Weekly demos you can click."],
   ["Launch", "Live, with support after."],

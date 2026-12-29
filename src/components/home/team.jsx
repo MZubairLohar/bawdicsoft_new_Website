@@ -366,7 +366,7 @@ const OurTeam = () => {
                   <p className="mt-3 line-clamp-[9] text-[13px] leading-[22px] text-slate-200">
                     {member.description}
                   </p>
-                  <button
+                  {/* <button
                     type="button"
                     onClick={() => setSelectedMember(member)}
                     className="mt-4 inline-flex w-fit items-center gap-1 text-[12px] font-bold text-sky-200 transition hover:text-white"
@@ -378,7 +378,7 @@ const OurTeam = () => {
                     >
                       →
                     </span>
-                  </button>
+                  </button> */}
                 </div>
               </article>
             ))}
