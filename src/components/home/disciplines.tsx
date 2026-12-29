@@ -501,7 +501,7 @@ import { motion, useReducedMotion } from "framer-motion";
 const disciplines = [
   {
     title: "AI & intelligent automation",
-    href: "/artificial-intelligence",
+    href: "/services/ai/custom",
     icon: (
       <svg
         viewBox="0 0 64 64"
@@ -537,7 +537,7 @@ const disciplines = [
   },
   {
     title: "Blockchain & Web3",
-    href: "/services/blockchain",
+    href: "/services/blockchain/token",
     icon: (
       <svg
         viewBox="0 0 64 64"
@@ -567,7 +567,7 @@ const disciplines = [
   },
   {
     title: "SaaS & MVP development",
-    href: "/web-application",
+    href: "/services/saas/mvp",
     icon: (
       <svg
         viewBox="0 0 64 64"

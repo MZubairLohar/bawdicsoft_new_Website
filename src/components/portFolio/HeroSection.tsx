@@ -290,7 +290,7 @@ const HeroSection = () => {
           className="mx-auto mt-8 flex max-w-md items-center justify-center divide-x divide-white/10"
         >
           <div className="px-5 text-center">
-            <p className="text-base font-bold text-white">250+</p>
+            <p className="text-base font-bold text-white">100+</p>
             <p className="mt-0.5 text-[9px] uppercase tracking-wider text-slate-400">
               Projects
             </p>
