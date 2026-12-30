@@ -100,8 +100,12 @@
 import { connectDB } from '@/lib/dbConnect';
 import Lead from '@/models/lead';
 import { NextResponse } from 'next/server';
+import { requireAdmin } from '@/lib/server/adminAuth';
 
 export async function GET() {
+  const denied = await requireAdmin();
+  if (denied) return denied;
+
   try {
     await connectDB();
     const leads = await Lead.find().sort({ createdAt: -1 });
@@ -112,7 +116,11 @@ export async function GET() {
   }
 }
 
+// Public forms use /api/contact. This endpoint is for the CRM.
 export async function POST(req: Request) {
+  const denied = await requireAdmin();
+  if (denied) return denied;
+
   try {
     const body = await req.json();
     await connectDB();
@@ -120,6 +128,8 @@ export async function POST(req: Request) {
     const newLead = new Lead({
       name: body.name,
       email: body.email || '',
+      phone: body.phone || '',
+      service: body.service || '',
       source: body.source || 'Admin',
       status: 'New',
       message: body.message || '',

@@ -2,8 +2,12 @@
 import { connectDB } from '@/lib/dbConnect';
 import Visitor from '@/models/Visitor';
 import { NextResponse } from 'next/server';
+import { requireAdmin } from '@/lib/server/adminAuth';
 
 export async function GET() {
+  const denied = await requireAdmin();
+  if (denied) return denied;
+
   try {
     await connectDB();
     const sevenDaysAgo = new Date();

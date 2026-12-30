@@ -114,8 +114,17 @@
 
 
 import { NextResponse } from 'next/server';
+import { ADMIN_COOKIE, createAdminSession } from '@/lib/server/adminAuth';
+import { tooMany } from '@/lib/server/guard';
 
 export async function POST(req) {
+  if (tooMany(req, 'login', 10)) {
+    return NextResponse.json(
+      { success: false, error: 'Too many attempts. Try again in ten minutes.' },
+      { status: 429 }
+    );
+  }
+
   try {
     const { email, password } = await req.json();
 
@@ -136,12 +145,12 @@ export async function POST(req) {
         },
       });
 
-      // 🔥 HttpOnly cookie set karo (secure)
-      response.cookies.set('admin_session', 'authenticated', {
+      const session = createAdminSession();
+      response.cookies.set(ADMIN_COOKIE, session.value, {
         httpOnly: true,
         secure: process.env.NODE_ENV === 'production',
         sameSite: 'lax',
-        maxAge: 60 * 60 * 24, // 24 hours
+        maxAge: session.maxAge,
         path: '/',
       });
 

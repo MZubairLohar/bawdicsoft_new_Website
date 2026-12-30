@@ -1,4 +1,5 @@
 import type { Config } from 'tailwindcss'
+import plugin from 'tailwindcss/plugin'
 
 const config: Config = {
   content: [
@@ -10,6 +11,24 @@ const config: Config = {
     extend: {
       colors: {
         darkSkyBlue: '#0f3654',
+        // Public site tokens. See DESIGN_SYSTEM.md.
+        ink: {
+          950: '#0E1013',
+          900: '#14171B',
+          800: '#1C2025',
+          700: '#292E35',
+          600: '#3B424B',
+          500: '#5A626D',
+          400: '#868E99',
+          300: '#B3B9C1',
+        },
+        paper: { DEFAULT: '#F3F1EC', bright: '#FCFBF9', deep: '#E8E5DD' },
+        volt: { DEFAULT: '#1B55FF', deep: '#0E3BC4', light: '#8FB0FF' },
+        fg: 'var(--fg)',
+        muted: 'var(--muted)',
+        line: 'var(--line)',
+        surface: 'var(--surface)',
+        accent: 'var(--accent)',
         // Premium brand colors matching the sky/blue gradient theme
         brand: {
           50: '#f0f9ff',
@@ -42,6 +61,15 @@ const config: Config = {
       }
     },
   },
-  plugins: [],
+  plugins: [
+    // Container queries, used by the responsive demonstration.
+    plugin(({ addUtilities, addVariant }) => {
+      addUtilities({ '.\\@container': { 'container-type': 'inline-size' } })
+      const sizes = { lg: '32rem', xl: '36rem', '2xl': '42rem', '5xl': '64rem' }
+      Object.entries(sizes).forEach(([name, width]) =>
+        addVariant(`@${name}`, `@container (min-width: ${width})`),
+      )
+    }),
+  ],
 }
 export default config

@@ -18,9 +18,13 @@
 import { connectDB } from '@/lib/dbConnect'; // 👈 Check karein agar file ka naam db.ts hai toh '@lib/db' karein
 import Visitor from '@/models/Visitor';
 import { NextResponse } from 'next/server';
+import { requireAdmin } from '@/lib/server/adminAuth';
 
 // ✅ GET Function - Admin Panel mein companies fetch karne ke liye
-export async function GET(req) {
+export async function GET() {
+  const denied = await requireAdmin();
+  if (denied) return denied;
+
   try {
     await connectDB();
 

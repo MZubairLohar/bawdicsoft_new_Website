@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import connectDB from '@/lib/db';
 import { Blog } from '@/models/Blog';
 import { uploadBufferToCloudinary } from '@/lib/cloudinary';
+import { requireAdmin } from '@/lib/server/adminAuth';
 
 // Force Node runtime — Cloudinary's SDK needs Node APIs, not Edge.
 export const runtime = 'nodejs';
@@ -24,6 +25,9 @@ function slugify(title: string) {
  * is ever written to MongoDB. No base64 data touches the database.
  */
 export async function POST(req: NextRequest) {
+  const denied = await requireAdmin();
+  if (denied) return denied;
+
   try {
     await connectDB();
 

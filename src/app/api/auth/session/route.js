@@ -81,12 +81,11 @@
 
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
+import { ADMIN_COOKIE, isAdminSession } from "@/lib/server/adminAuth";
 
 export async function GET() {
   const cookieStore = await cookies();
-  const sessionCookie = cookieStore.get("admin_session");
-
-  if (!sessionCookie || sessionCookie.value !== "authenticated") {
+  if (!isAdminSession(cookieStore.get(ADMIN_COOKIE)?.value)) {
     return NextResponse.json(
       { success: false, error: "Not authenticated" },
       { status: 401 }

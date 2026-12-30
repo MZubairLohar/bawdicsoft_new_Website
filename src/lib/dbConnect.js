@@ -11,12 +11,13 @@ try {
 }
 
 const MONGODB_URI = process.env.MONGODB_URI;
-if (!MONGODB_URI) throw new Error('MONGODB_URI missing in .env.local');
 
 let cached = global.mongoose || { conn: null, promise: null };
 global.mongoose = cached;
 
 export async function connectDB() {
+  if (!MONGODB_URI) throw new Error('MONGODB_URI is not set.');
+
   // 1. Already connected?
   if (mongoose.connection.readyState === 1) {
     return mongoose.connection;
