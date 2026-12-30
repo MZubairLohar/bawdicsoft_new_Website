@@ -30,7 +30,7 @@ function StageDetail({ stage }: { stage: Stage }) {
   );
 }
 
-/* Time each stage stays on screen. The bar above its name fills at the same pace. */
+/* Time each stage stays on screen. The block and the bar above its name move at the same pace. */
 const STAY = 6500;
 
 /**
@@ -44,6 +44,7 @@ export default function Process() {
   const [reading, setReading] = useState(false);
   const section = useRef<HTMLElement>(null);
   const tabs = useRef<HTMLDivElement>(null);
+  const bar = useRef<HTMLSpanElement>(null);
   const rest = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   useEffect(() => {
@@ -95,7 +96,20 @@ export default function Process() {
         </div>
 
         <div className="mt-7">
-          <ProcessTrack count={processStages.length} active={active} />
+          <ProcessTrack
+            count={processStages.length}
+            active={active}
+            play={
+              playing
+                ? {
+                    stay: STAY,
+                    running: visible && !reading,
+                    onProgress: (part) => bar.current?.style.setProperty("transform", `scaleX(${part})`),
+                    onArrive: () => setActive((active + 1) % processStages.length),
+                  }
+                : undefined
+            }
+          />
         </div>
         <div ref={tabs} role="tablist" aria-label="Development process" onKeyDown={onKeyDown} className="mt-3 grid grid-cols-6 gap-x-1.5 lg:mt-0 lg:gap-x-3">
           {processStages.map((item, index) => {
@@ -114,11 +128,7 @@ export default function Process() {
               >
                 <span aria-hidden="true" className="mb-2.5 block h-[3px] w-full overflow-hidden bg-ink-700">
                   {chosen && (
-                    <span
-                      className={`block h-full bg-volt ${playing ? "stage-bar" : ""}`}
-                      style={{ animationDuration: `${STAY}ms`, animationPlayState: visible && !reading ? "running" : "paused" }}
-                      onAnimationEnd={() => setActive((active + 1) % processStages.length)}
-                    />
+                    <span key={String(playing)} ref={bar} className="block h-full origin-left bg-volt" style={{ transform: playing ? "scaleX(0)" : undefined }} />
                   )}
                 </span>
                 <span className="num block text-[0.9375rem]">{String(index + 1).padStart(2, "0")}</span>

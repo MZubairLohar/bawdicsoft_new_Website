@@ -778,11 +778,6 @@ body:has(.site) {
   white-space: nowrap;
 }
 
-.stage-bar {
-  transform-origin: 0 50%;
-  animation: grow-bar linear both;
-}
-
 .way-bar {
   transform-origin: 0 50%;
   animation: grow-bar 620ms cubic-bezier(0.2, 0.7, 0.2, 1) both;

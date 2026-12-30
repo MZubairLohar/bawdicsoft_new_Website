@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Box, iso } from "@/components/visuals/iso";
 
 /* The path folds at 30 degrees, like the mark. The block travels to the
-   active stage. Where dragging is on, the buttons below do the same by keyboard. */
+   active stage, or glides on without stopping while the stages play. Where dragging
+   is on, the buttons below do the same by keyboard. */
 const STEP = 190;
 const START = 95;
 const RISE = STEP * Math.tan(Math.PI / 6);
@@ -21,49 +22,104 @@ function pointAt(position: number) {
   return { x: from.x + (to.x - from.x) * part, y: from.y + (to.y - from.y) * part };
 }
 
-export default function ProcessTrack({ count, active, onChange, light = false }: { count: number; active: number; /** Without this the block cannot be dragged. */ onChange?: (index: number) => void; light?: boolean }) {
+const smooth = (n: number) => n * n * (3 - 2 * n);
+
+/** Plays the stages: the block needs `stay` milliseconds from one to the next. */
+type Play = { stay: number; running: boolean; onProgress: (part: number) => void; onArrive: () => void };
+
+export default function ProcessTrack({
+  count,
+  active,
+  onChange,
+  play,
+  light = false,
+}: {
+  count: number;
+  active: number;
+  /** Without this the block cannot be dragged. */
+  onChange?: (index: number) => void;
+  play?: Play;
+  light?: boolean;
+}) {
   // Colours of the stretch not reached yet, on dark or light sections.
   const ahead = light ? { path: "#D3CEC2", top: "#C4BEB0", left: "#A9A394", right: "#97907F" } : { path: "#292E35", top: "#3B424B", left: "#23282F", right: "#1A1E24" };
   const block = light ? { top: "#3B424B", left: "#23282F", right: "#14171B" } : { top: "#FFFFFF", left: "#B9C8F2", right: "#8DA6EA" };
-  const [position, setPosition] = useState(active);
+  const [first] = useState(active);
+  const [reached, setReached] = useState(active);
   const [dragging, setDragging] = useState(false);
   const current = useRef(active);
+  const part = useRef(0);
   const svg = useRef<SVGSVGElement>(null);
+  const line = useRef<SVGPathElement>(null);
+  const cube = useRef<SVGGElement>(null);
+  const handlers = useRef(play);
   const last = count - 1;
   const path = Array.from({ length: count }, (_, index) => `${index ? "L" : "M"}${nodeAt(index).x} ${nodeAt(index).y}`).join("");
+  const playing = Boolean(play);
+  const running = Boolean(play?.running);
+  const stay = play?.stay ?? 0;
 
-  const place = (next: number) => {
-    current.current = next;
-    setPosition(next);
+  useEffect(() => {
+    handlers.current = play;
+  });
+
+  const spotAt = (position: number, lift = 9) => {
+    const spot = pointAt(position);
+    return `translate(${spot.x - centreX} ${spot.y - centreY - lift})`;
   };
 
-  /* When not held, the block travels along the path to the chosen stage. */
+  /* Moves the drawing directly. React only hears about it when another stage is reached. */
+  const place = useCallback((next: number, lift = 9) => {
+    current.current = next;
+    line.current?.setAttribute("stroke-dasharray", `${next} ${count + 1}`);
+    cube.current?.setAttribute("transform", spotAt(next, lift));
+    setReached(Math.floor(next + 0.02));
+  }, [count]);
+
+  // Each stage starts its own stretch of the path.
   useEffect(() => {
-    if (dragging || current.current === active) return;
+    part.current = 0;
+  }, [active, playing]);
+
+  useEffect(() => {
+    if (dragging) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return place(active);
+
+    // Where the block belongs now. A stage that is playing is already part of the way to the next.
+    const goal = () => active + (playing && active < last ? part.current : 0);
     const from = current.current;
-    const length = Math.min(900, 260 + Math.abs(active - from) * 190);
+    const distance = Math.abs(goal() - from);
+    const length = Math.min(1300, 460 + distance * 220);
+    let trip = distance > 0.002 ? 0 : 1;
     let frame = 0;
-    let begin = 0;
-    const travel = (now: number) => {
-      begin ||= now;
-      const progress = Math.min(1, (now - begin) / length);
-      place(from + (active - from) * (1 - Math.pow(1 - progress, 3)));
-      if (progress < 1) frame = requestAnimationFrame(travel);
+    let before = 0;
+
+    const tick = (now: number) => {
+      const passed = before ? Math.min(100, now - before) : 0;
+      before = now;
+      if (trip < 1) {
+        trip = Math.min(1, trip + passed / length);
+        place(from + (goal() - from) * smooth(trip));
+      } else {
+        if (!running) return;
+        part.current = Math.min(1, part.current + passed / stay);
+        place(goal());
+        handlers.current?.onProgress(part.current);
+        if (part.current >= 1) return handlers.current?.onArrive();
+      }
+      frame = requestAnimationFrame(tick);
     };
-    frame = requestAnimationFrame(travel);
+    frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
-  }, [active, dragging]);
+  }, [active, dragging, playing, running, stay, last, place]);
 
   const follow = (event: React.PointerEvent) => {
     const box = svg.current!.getBoundingClientRect();
     const x = ((event.clientX - box.left) / box.width) * (START * 2 + STEP * last);
     const next = Math.max(0, Math.min(last, (x - START) / STEP));
-    place(next);
+    place(next, 18);
     onChange?.(Math.round(next));
   };
-
-  const spot = pointAt(position);
 
   return (
     <svg
@@ -84,17 +140,17 @@ export default function ProcessTrack({ count, active, onChange, light = false }:
     >
       <rect x="0" y="0" width="100%" height="100%" fill="transparent" />
       <path d={path} fill="none" stroke={ahead.path} strokeWidth="13" />
-      <path d={path} fill="none" stroke="#1B55FF" strokeWidth="13" pathLength={last} strokeDasharray={`${position} ${count + 1}`} />
+      <path ref={line} d={path} fill="none" stroke="#1B55FF" strokeWidth="13" pathLength={last} strokeDasharray={`${first} ${count + 1}`} />
       {Array.from({ length: count }, (_, index) => {
         const node = nodeAt(index);
-        const reached = index <= position + 0.02;
+        const passed = index <= reached;
         return (
           <g key={index} transform={`translate(${node.x - centreX} ${node.y - centreY})`}>
-            <Box at={[0, 0, 0]} size={[SIZE, SIZE, 9]} top={reached ? "#1B55FF" : ahead.top} left={reached ? "#0E3BC4" : ahead.left} right={reached ? "#0B2E9B" : ahead.right} />
+            <Box at={[0, 0, 0]} size={[SIZE, SIZE, 9]} top={passed ? "#1B55FF" : ahead.top} left={passed ? "#0E3BC4" : ahead.left} right={passed ? "#0B2E9B" : ahead.right} />
           </g>
         );
       })}
-      <g transform={`translate(${spot.x - centreX} ${spot.y - centreY - (dragging ? 18 : 9)})`}>
+      <g ref={cube} data-block transform={spotAt(first)}>
         <Box at={[3, 3, 0]} size={[SIZE - 6, SIZE - 6, 26]} top={block.top} left={block.left} right={block.right} />
       </g>
     </svg>
