@@ -4,6 +4,10 @@ import connectDB from '@/lib/db';               // ✅ correct
 import SiteVisit from '@/models/siteVisit';
 import Interaction from '@/models/interaction';
 import { cookies } from 'next/headers';
+import { isValidObjectId } from 'mongoose';
+import { tooMany } from '@/lib/server/guard';
+
+const BOT = /bot|crawl|spider|slurp|headless|lighthouse|preview|monitor|curl|wget/i;
 
 // Note: This route is intentionally public (no auth) so that public site
 // visitors can be tracked. We record only aggregate/anonymized location data
@@ -29,8 +33,19 @@ async function resolveLocation(): Promise<{ country: string; city: string; regio
 
 export async function POST(request: Request) {
   try {
-    await connectDB();
     const body = await request.json();
+
+    // The anonymous count. It records that a visit happened and when, and nothing else.
+    if (body?.type === 'count') {
+      if (BOT.test(request.headers.get('user-agent') || 'bot') || tooMany(request, 'count', 30)) {
+        return NextResponse.json({ success: true });
+      }
+      await connectDB();
+      const visit = await SiteVisit.create({});
+      return NextResponse.json({ success: true, id: String(visit._id) });
+    }
+
+    await connectDB();
     const type = body?.type || 'visit'; // 'visit' | 'interaction'
     const label = body?.label || 'unknown';
     const path = body?.path || '/';
@@ -50,13 +65,13 @@ export async function POST(request: Request) {
       const alreadyCounted = cookieStore.get('bds_visit_counted')?.value === '1';
       if (!alreadyCounted) {
         const geo = await resolveLocation();
-        await SiteVisit.create({
-          country: geo.country,
-          city: geo.city,
-          region: geo.region,
-          path: path || '/',
-          sessionId,
-        });
+        const details = { country: geo.country, city: geo.city, region: geo.region, path: path || '/', sessionId };
+        // After consent, the details join the visit that was already counted.
+        const known =
+          typeof body.visitId === 'string' && isValidObjectId(body.visitId)
+            ? await SiteVisit.findOneAndUpdate({ _id: body.visitId, sessionId: { $exists: false } }, details)
+            : null;
+        if (!known) await SiteVisit.create(details);
       }
     } else if (type === 'interaction') {
       await Interaction.create({

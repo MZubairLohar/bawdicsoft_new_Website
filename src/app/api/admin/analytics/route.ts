@@ -6,6 +6,7 @@ import SiteVisit from '@/models/siteVisit';
 import Interaction from '@/models/interaction';
 import { verifySessionToken } from '@/lib/auth';
 import { cookies } from 'next/headers';
+import { isAdmin } from '@/lib/server/adminAuth';
 
 async function checkAuth() {
   const cookieStore = await cookies();
@@ -22,8 +23,8 @@ async function checkAuth() {
 export async function GET() {
   try {
     // Check authentication
-    const user = await checkAuth();
-if (!user) {
+    const allowed = (await isAdmin()) || (await checkAuth());
+    if (!allowed) {
       return NextResponse.json({ success: false, error: 'Unauthorized' }, { status: 401 });
     }
 
@@ -74,6 +75,8 @@ if (!user) {
 
     // Recent locations (top 6) for a geography snapshot.
     const locationAgg = await SiteVisit.aggregate([
+      // Anonymous visits have no place.
+      { $match: { country: { $nin: ['Unknown', null] } } },
       { $group: { _id: { city: '$city', country: '$country' }, count: { $sum: 1 } } },
       { $sort: { count: -1 } },
       { $limit: 6 },

@@ -20,6 +20,25 @@ function visitorSession() {
   return id;
 }
 
+let counted: Promise<string | undefined> | undefined;
+
+/**
+ * Adds one to the visit count, once per visit and for everyone. It sends nothing about
+ * the visitor and stores nothing in the browser, so it does not wait for a cookie choice.
+ */
+function countVisit() {
+  counted ??= (async () => {
+    // The preview on a developer's computer is not a visit.
+    if (process.env.NODE_ENV === "development") return;
+    const [entry] = performance.getEntriesByType("navigation") as PerformanceNavigationTiming[];
+    const inside = document.referrer.startsWith(`${window.location.origin}/`);
+    if (inside || (entry && entry.type !== "navigate")) return;
+    const response = await post("/api/tracking", { type: "count" });
+    return (await response?.json().catch(() => null))?.id;
+  })();
+  return counted;
+}
+
 const GA_ID = "G-HDV25HSV2B";
 
 type AnalyticsWindow = Window & { dataLayer?: unknown[]; gtag?: (...args: unknown[]) => void } & Record<string, unknown>;
@@ -48,10 +67,14 @@ function setGoogleAnalytics(consent: Consent | null) {
   document.head.append(script);
 }
 
-/** Visit analytics, for the admin dashboard and Google. Runs only with consent. */
+/** An anonymous visit count for everyone. Details, for the admin dashboard and Google, only with consent. */
 export default function VisitTracking() {
   const pathname = usePathname();
   const [allowed, setAllowed] = useState(false);
+
+  useEffect(() => {
+    void countVisit();
+  }, []);
 
   useEffect(() => {
     const apply = (consent: Consent | null) => {
@@ -63,7 +86,9 @@ export default function VisitTracking() {
   }, []);
 
   useEffect(() => {
-    if (allowed) post("/api/tracking", { type: "visit", path: pathname });
+    if (!allowed) return;
+    // The visit is already counted, so the details are added to that record.
+    void countVisit().then((visitId) => post("/api/tracking", { type: "visit", path: pathname, visitId }));
   }, [allowed, pathname]);
 
   useEffect(() => {
