@@ -1,5 +1,5 @@
-import { Archivo } from "next/font/google";
 import { ViewTransition } from "react";
+import { archivo } from "@/styles/fonts";
 import "@/styles/site.css";
 import { BookingProvider } from "./Booking";
 import CookieConsent from "./CookieConsent";
@@ -7,13 +7,6 @@ import Footer from "./Footer";
 import Header from "./Header";
 import Polish from "./Polish";
 import VisitTracking from "./VisitTracking";
-
-const archivo = Archivo({
-  subsets: ["latin"],
-  axes: ["wdth"],
-  variable: "--font-archivo",
-  display: "swap",
-});
 
 export default function SiteShell({ children }: { children: React.ReactNode }) {
   return (

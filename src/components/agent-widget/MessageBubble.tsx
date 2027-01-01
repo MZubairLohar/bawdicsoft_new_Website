@@ -11,6 +11,8 @@ export type ChatMessage = {
   role: MessageRole;
   text: string;
   timestamp: number;
+  /** Free call times to show as buttons. Tapping one sends it back exactly as written. */
+  options?: string[];
 };
 
 type Props = {
@@ -18,51 +20,84 @@ type Props = {
   agent: Agent;
 };
 
+const INLINE = /(\*\*[^*\n]+\*\*|\[[^\]\n]+\]\(https?:\/\/[^\s)]+\)|https?:\/\/[^\s<>()]*[^\s<>().,!?;:'"*])/g;
+const BULLET = /^\s*[-*•]\s+/;
+
+function Link({ href, children }: { href: string; children: React.ReactNode }) {
+  return (
+    <a href={href} target="_blank" rel="noopener noreferrer">
+      {children}
+    </a>
+  );
+}
+
+/** Bold and links: the only inline formatting the assistant is told to use. */
+function inline(text: string) {
+  return text.split(INLINE).map((part, i) => {
+    if (i % 2 === 0) return part;
+    if (part.startsWith('**')) return <strong key={i}>{part.slice(2, -2)}</strong>;
+    if (part.startsWith('[')) {
+      const split = part.indexOf('](');
+      return <Link key={i} href={part.slice(split + 2, -1)}>{part.slice(1, split)}</Link>;
+    }
+    return <Link key={i} href={part}>{part.replace(/^https?:\/\/(www\.)?/, '')}</Link>;
+  });
+}
+
+/** Turns a plain-text reply into paragraphs and bullet lists. */
+function AgentText({ text }: { text: string }) {
+  const blocks: { list: boolean; lines: string[] }[] = [];
+  let open = false;
+  for (const line of text.split('\n')) {
+    if (!line.trim()) {
+      open = false;
+      continue;
+    }
+    const list = BULLET.test(line);
+    const last = blocks[blocks.length - 1];
+    if (last && last.list === list && (open || list)) last.lines.push(line);
+    else blocks.push({ list, lines: [line] });
+    open = true;
+  }
+
+  return blocks.map((block, i) =>
+    block.list ? (
+      <ul key={i}>
+        {block.lines.map((line, j) => (
+          <li key={j}>{inline(line.replace(BULLET, ''))}</li>
+        ))}
+      </ul>
+    ) : (
+      <p key={i} style={{ whiteSpace: 'pre-wrap' }}>{inline(block.lines.join('\n'))}</p>
+    ),
+  );
+}
+
 export default function MessageBubble({ message, agent }: Props) {
-  const isAgent = message.role === 'agent';
   const time = new Date(message.timestamp).toLocaleTimeString([], {
     hour: 'numeric',
     minute: '2-digit',
   });
 
+  if (message.role === 'user') {
+    return (
+      <div className="cw-msg cw-msg-user">
+        <div className="cw-bubble">{message.text}</div>
+        <span className="cw-time">{time}</span>
+      </div>
+    );
+  }
+
   return (
-    <div
-      style={{
-        display: 'flex',
-        alignItems: 'flex-start',
-        justifyContent: isAgent ? 'flex-start' : 'flex-end',
-        gap: 8,
-        marginBottom: 14,
-      }}
-    >
-      {isAgent && (
-        <div style={{ width: 28, height: 28, flexShrink: 0, borderRadius: '50%', overflow: 'hidden', background: '#143B5E' }}>
-          <AgentAvatar agent={agent} size={28} />
+    <div className="cw-msg">
+      <div style={{ flex: 'none' }} aria-hidden="true">
+        <AgentAvatar agent={agent} size={30} />
+      </div>
+      <div>
+        <div className="cw-bubble">
+          <AgentText text={message.text} />
         </div>
-      )}
-      <div
-        style={{
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: isAgent ? 'flex-start' : 'flex-end',
-          maxWidth: '80%',
-        }}
-      >
-        <div
-          style={{
-            padding: '10px 14px',
-            background: '#143B5E',
-            color: '#FFFFFF',
-            borderRadius: isAgent ? '4px 14px 14px 14px' : '14px 4px 14px 14px',
-            fontSize: 13.5,
-            lineHeight: 1.55,
-            whiteSpace: 'pre-wrap',
-            wordBreak: 'break-word',
-          }}
-        >
-          {message.text}
-        </div>
-        <div style={{ marginTop: 4, fontSize: 10.5, color: 'rgba(255,255,255,0.65)' }}>{time}</div>
+        <span className="cw-time">{time}</span>
       </div>
     </div>
   );

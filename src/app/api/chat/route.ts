@@ -12,8 +12,8 @@ export const maxDuration = 60;
 
 // e.g. http://localhost:8000 locally, or https://api.bawdicsoft.com in production (no trailing slash)
 // const BOT_API_URL = (process.env.BOT_API_URL || '').replace(/\/+$/, '');
-// const BOT_API_URL = 'https://bawdicsoft-sales-agent.onrender.com';
-const BOT_API_URL = 'http://localhost:8000';
+const BOT_API_URL = 'https://bawdicsoft-sales-agent.onrender.com';
+// const BOT_API_URL = 'http://localhost:8000';
 // Tenant seeded with `python -m scripts.seed_tenant` (DEFAULT_TENANT_ID in chatbot/.env)
 // const TENANT_ID = process.env.BOT_TENANT_ID || 'bawdicsoft';
 const TENANT_ID = 'bawdicsoft';
@@ -126,6 +126,8 @@ export async function POST(req: Request) {
       agent: assigned?.id ?? null,
       // e.g. [{ tool: 'book_meeting', status: 'ok' }]
       actions: Array.isArray(data.actions) ? data.actions : [],
+      // Free call times, shown as buttons, e.g. ['Mon 4 Jan, 9:00 AM (Karachi time)']
+      options: Array.isArray(data.options) ? data.options.filter((o: unknown) => typeof o === 'string') : [],
     });
   } catch (e: any) {
     const msg = e?.name === 'TimeoutError' ? 'Bot backend timed out' : e?.message;

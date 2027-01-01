@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useRef } from 'react';
+import { LogoMark } from '@/components/site/Logo';
 import MessageBubble, { ChatMessage } from './MessageBubble';
 import ChatInput from './ChatInput';
 import AgentAvatar from './AgentAvatar';
@@ -14,50 +15,39 @@ type Props = {
   onClear: () => void;
   onClose: () => void;
   isMobile: boolean;
+  /** True when the visitor opened the chat. An automatic opening must not take the focus. */
+  autoFocus: boolean;
 };
 
-const QUICK_REPLIES = ['AI Solutions', 'Blockchain', 'Book a Call'];
+// `label` is what the visitor taps, `short` the chip under a proactive message,
+// `message` what is sent to the assistant.
+const TOPICS = [
+  { label: 'An AI agent or chatbot', short: 'AI agents', message: 'What AI solutions and chatbots do you build?' },
+  { label: 'A blockchain product', short: 'Blockchain', message: 'Tell me about your blockchain and smart contract development.' },
+  { label: 'A web, mobile or SaaS app', short: 'Apps and SaaS', message: 'I want to build a web, mobile or SaaS app. How can you help?' },
+  { label: 'Book a free call', short: 'Book a call', message: 'I would like to book a free call.' },
+];
 
-const CSS = `
-  .cw { position: fixed; z-index: 9999; display: flex; flex-direction: column; overflow: hidden; background: #0F2644; color: #fff;
-        right: 24px; bottom: 24px; width: 380px; height: 620px; max-height: calc(100vh - 48px);
-        border-radius: 16px; border: 1px solid rgba(255,255,255,.12); box-shadow: 0 20px 50px rgba(11,21,48,.4);
-        animation: cw-in .22s ease-out; }
-  .cw.cw-mobile { inset: 0; width: 100%; height: 100%; max-height: none; border: 0; border-radius: 0; }
-  @keyframes cw-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+// "Mon 4 Jan, 9:00 AM (Karachi time)" -> day, time, zone
+const SLOT = /^(.+), (\d{1,2}:\d{2} [AP]M) \((.+)\)$/;
 
-  .cw-head { display: flex; align-items: center; gap: 12px; flex-shrink: 0; background: #0B1530;
-             padding: calc(14px + env(safe-area-inset-top, 0px)) 14px 14px 16px; border-bottom: 1px solid rgba(255,255,255,.1); }
-  .cw-avatar { position: relative; flex-shrink: 0; width: 40px; height: 40px; }
-  .cw-face { width: 40px; height: 40px; overflow: hidden; border-radius: 50%; background: #143B5E; }
-  .cw-face > *, .cw-face img { border-radius: 50% !important; }
-  .cw-dot { position: absolute; right: 0; bottom: 0; width: 11px; height: 11px; border-radius: 50%; background: #22C55E; border: 2px solid #0B1530; }
-  .cw-who { flex: 1; min-width: 0; }
-  .cw-name { font-size: 15px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .cw-status { margin-top: 2px; font-size: 12px; opacity: .7; }
-  .cw-icon { display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; padding: 0; border: 0;
-             border-radius: 50%; background: transparent; color: #fff; cursor: pointer; }
-  .cw-icon:hover { background: #143B5E; }
-
-  .cw-body { flex: 1; min-height: 0; overflow-y: auto; padding: 18px 14px 6px; scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.2) transparent; }
-  .cw-welcome { text-align: center; padding: 36px 24px; }
-  .cw-welcome h3 { margin: 0 0 6px; font-size: 18px; font-weight: 600; color: #fff; }
-  .cw-welcome p { margin: 0; font-size: 13px; line-height: 1.5; opacity: .75; }
-
-  .cw-chips { display: flex; gap: 8px; overflow-x: auto; flex-shrink: 0; padding: 8px 14px; scrollbar-width: none; }
-  .cw-chip { white-space: nowrap; padding: 8px 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,.3);
-             background: transparent; color: #fff; font-size: 12.5px; cursor: pointer; }
-  .cw-chip:hover { background: #143B5E; }
-
-  .cw-typing { display: inline-flex; gap: 5px; margin: 0 0 14px 36px; padding: 13px 15px; background: #143B5E; border-radius: 14px 14px 14px 4px; }
-  .cw-typing i { width: 6px; height: 6px; border-radius: 50%; background: #fff; animation: cw-blink 1s infinite; }
-  .cw-typing i:nth-child(2) { animation-delay: .15s; }
-  .cw-typing i:nth-child(3) { animation-delay: .3s; }
-  @keyframes cw-blink { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
-
-  .cw button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
-  @media (prefers-reduced-motion: reduce) { .cw, .cw-typing i { animation: none; } }
-`;
+function SlotButtons({ options, onPick }: { options: string[]; onPick: (option: string) => void }) {
+  const zone = SLOT.exec(options[0])?.[3];
+  return (
+    <div className="cw-slots" role="group" aria-label="Open call times">
+      {options.map((option) => {
+        const slot = SLOT.exec(option);
+        return (
+          <button type="button" key={option} onClick={() => onPick(option)} aria-label={option}>
+            <span>{slot ? slot[1] : option}</span>
+            {slot && <strong>{slot[2]}</strong>}
+          </button>
+        );
+      })}
+      {zone && <small>Shown in {zone}</small>}
+    </div>
+  );
+}
 
 export default function ChatWindow({
   agent,
@@ -67,77 +57,108 @@ export default function ChatWindow({
   onClear,
   onClose,
   isMobile,
+  autoFocus,
 }: Props) {
   const scrollRef = useRef<HTMLDivElement>(null);
+  const isEmpty = messages.length === 0 && !isTyping;
 
   useEffect(() => {
-    if (scrollRef.current) {
-      scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
-    }
+    const el = scrollRef.current;
+    if (el) el.scrollTop = messages.length ? el.scrollHeight : 0;
   }, [messages, isTyping]);
 
-  // Quick replies sirf shuru mein dikhengi
-  const showQuickReplies = messages.length <= 1 && !isTyping;
+  // After a proactive opening message, until the visitor answers
+  const showChips = messages.length === 1 && messages[0].role === 'agent' && !isTyping;
+
+  // Only under the latest message, so an old time can't be picked by mistake
+  const slots = (!isTyping && messages[messages.length - 1]?.options) || [];
 
   return (
-    <div className={isMobile ? 'cw cw-mobile' : 'cw'} role="dialog" aria-label={`Chat with ${agent.name}`}>
-      <style>{CSS}</style>
-
+    <div
+      className={isMobile ? 'cw cw-mobile' : 'cw'}
+      role="dialog"
+      aria-label={`Chat with ${agent.name}`}
+      onKeyDown={(e) => {
+        if (e.key === 'Escape') onClose();
+      }}
+    >
       <header className="cw-head">
-        <div className="cw-avatar">
-          <div className="cw-face">
-            <AgentAvatar agent={agent} size={40} />
-          </div>
-          <span className="cw-dot" />
-        </div>
+        <AgentAvatar agent={agent} size={42} />
         <div className="cw-who">
           <div className="cw-name">{agent.name}</div>
-          <div className="cw-status">Online</div>
+          <div className="cw-role">From BawdicSoft</div>
         </div>
-        <button type="button" className="cw-icon" onClick={onClear} aria-label="Clear chat" title="Clear chat">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m5 4v6m4-6v6" />
-          </svg>
-        </button>
+        {messages.length > 0 && (
+          <button type="button" className="cw-icon" onClick={onClear} aria-label="Start a new chat" title="Start a new chat">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
+              <path d="M3 3v4h4M3.4 7A6 6 0 1 1 3 10.5" />
+            </svg>
+          </button>
+        )}
         <button type="button" className="cw-icon" onClick={onClose} aria-label="Close chat" title="Close">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-            <path d="M6 6l12 12M6 18L18 6" />
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden="true">
+            <path d="M4 4l10 10M14 4 4 14" />
           </svg>
         </button>
       </header>
 
       <div ref={scrollRef} className="cw-body">
-        {messages.length === 0 && (
-          <div className="cw-welcome">
-            <h3>Hi, I’m {agent.firstName}</h3>
-            <p>Ask me about our services, or choose a topic below.</p>
-          </div>
+        {isEmpty && (
+          <>
+            <div className="cw-hello">
+              <LogoMark className="" />
+              <h2>
+                <span>Hi, I’m {agent.firstName}.</span>
+                What are you building?
+              </h2>
+              <p>Describe your idea, or pick a place to start.</p>
+            </div>
+            <ul className="cw-topics">
+              {TOPICS.map((topic) => (
+                <li key={topic.label}>
+                  <button type="button" onClick={() => onSend(topic.message)}>
+                    {topic.label}
+                    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden="true">
+                      <path d="M3 9h12M10 4l5 5-5 5" />
+                    </svg>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </>
         )}
 
-        {messages.map((m) => (
-          <MessageBubble key={m.id} message={m} agent={agent} />
-        ))}
+        <div className="cw-log" role="log" aria-live="polite" hidden={isEmpty}>
+          {messages.map((m) => (
+            <MessageBubble key={m.id} message={m} agent={agent} />
+          ))}
 
-        {isTyping && (
-          <div className="cw-typing" role="status" aria-label={`${agent.name} is typing`}>
-            <i />
-            <i />
-            <i />
-          </div>
-        )}
+          {slots.length > 0 && <SlotButtons options={slots} onPick={onSend} />}
+
+          {isTyping && (
+            <div className="cw-msg" role="status" aria-label={`${agent.firstName} is typing`}>
+              <AgentAvatar agent={agent} size={30} />
+              <div className="cw-bubble cw-typing">
+                <i />
+                <i />
+                <i />
+              </div>
+            </div>
+          )}
+        </div>
       </div>
 
-      {showQuickReplies && (
+      {showChips && (
         <div className="cw-chips">
-          {QUICK_REPLIES.map((q) => (
-            <button type="button" key={q} className="cw-chip" onClick={() => onSend(q)}>
-              {q}
+          {TOPICS.map((topic) => (
+            <button type="button" key={topic.label} onClick={() => onSend(topic.message)}>
+              {topic.short}
             </button>
           ))}
         </div>
       )}
 
-      <ChatInput onSend={onSend} disabled={isTyping} />
+      <ChatInput onSend={onSend} disabled={isTyping} autoFocus={autoFocus} />
     </div>
   );
 }

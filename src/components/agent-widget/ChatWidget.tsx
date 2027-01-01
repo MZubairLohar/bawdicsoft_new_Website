@@ -1,232 +1,259 @@
-// 'use client';
+'use client';
 
-// import React, { useEffect, useRef, useState } from 'react';
-// import { usePathname } from 'next/navigation';
-// import ChatWindow from './ChatWindow';
-// import AgentAvatar from './AgentAvatar';
-// import { Agent, getOrAssignAgent, personalize } from '@/lib/agents';
-// import { ChatMessage } from './MessageBubble';
-// import { useVisitorTracking } from '@/lib/tracking/useVisitorTracking';
-// import { INTENT_THRESHOLD_FIRE, isMaxIntent } from '@/lib/tracking/intentEngine';
+import React, { useEffect, useRef, useState } from 'react';
+import { usePathname } from 'next/navigation';
+import ChatWindow from './ChatWindow';
+import AgentAvatar from './AgentAvatar';
+import { Agent, getOrAssignAgent, personalize } from '@/lib/agents';
+import { ChatMessage } from './MessageBubble';
+import { useVisitorTracking } from '@/lib/tracking/useVisitorTracking';
+import { INTENT_THRESHOLD_FIRE, isMaxIntent } from '@/lib/tracking/intentEngine';
+import { archivo } from '@/styles/fonts';
+import './chat.css';
 
-// const AUTO_OPEN_DELAY_MS = 1500;
-// // Chatbot backend conversation id, kept per browser tab so history survives page navigation.
-// const SESSION_KEY = 'bawdic_chat_session_id';
+const AUTO_OPEN_DELAY_MS = 1500;
+// Chatbot backend conversation id, kept per browser tab so history survives page navigation.
+const SESSION_KEY = 'bawdic_chat_session_id';
 
-// function loadSessionId(): string | null {
-//   try {
-//     return sessionStorage.getItem(SESSION_KEY);
-//   } catch {
-//     return null;
-//   }
-// }
+function loadSessionId(): string | null {
+  try {
+    return sessionStorage.getItem(SESSION_KEY);
+  } catch {
+    return null;
+  }
+}
 
-// function saveSessionId(id: string | null) {
-//   try {
-//     if (id) sessionStorage.setItem(SESSION_KEY, id);
-//     else sessionStorage.removeItem(SESSION_KEY);
-//   } catch {
-//     /* storage blocked */
-//   }
-// }
+function saveSessionId(id: string | null) {
+  try {
+    if (id) sessionStorage.setItem(SESSION_KEY, id);
+    else sessionStorage.removeItem(SESSION_KEY);
+  } catch {
+    /* storage blocked */
+  }
+}
 
-// function makeId() {
-//   return `m_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
-// }
+function makeId() {
+  return `m_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+}
 
-// export default function ChatWidget() {
-//   const pathname = usePathname();
-//   const { intent, visitorId } = useVisitorTracking();
+export default function ChatWidget() {
+  const pathname = usePathname();
+  const { intent, visitorId } = useVisitorTracking();
 
-//   const [isOpen, setIsOpen] = useState(false);
-//   const [hasAutoOpened, setHasAutoOpened] = useState(false);
-//   const [messages, setMessages] = useState<ChatMessage[]>([]);
-//   const [isTyping, setIsTyping] = useState(false);
-//   const [isMobile, setIsMobile] = useState(false);
-//   // The assistant this visitor is paired with (assigned once, remembered in the browser)
-//   const [agent, setAgent] = useState<Agent | null>(null);
-//   const agentRef = useRef<Agent | null>(null);
-//   const chatRequestIdRef = useRef(0);
-//   // Backend session id: the chatbot keeps the conversation history under it.
-//   const sessionIdRef = useRef<string | null>(null);
+  const [isOpen, setIsOpen] = useState(false);
+  // A reply arrived while the chat was closed
+  const [hasUnread, setHasUnread] = useState(false);
+  const [messages, setMessages] = useState<ChatMessage[]>([]);
+  const [isTyping, setIsTyping] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
+  // The assistant this visitor is paired with (assigned once, remembered in the browser)
+  const [agent, setAgent] = useState<Agent | null>(null);
+  const agentRef = useRef<Agent | null>(null);
+  const chatRequestIdRef = useRef(0);
+  // Backend session id: the chatbot keeps the conversation history under it.
+  const sessionIdRef = useRef<string | null>(null);
 
-//   const autoOpenFiredRef = useRef(false);
-//   const backendTriggerFiredRef = useRef(false);
+  const isOpenRef = useRef(false);
+  const launcherRef = useRef<HTMLButtonElement>(null);
+  // Move the focus only when the visitor opened or closed the chat themselves.
+  const byVisitorRef = useRef(false);
 
-//   // Assign / restore this visitor's assistant
-//   useEffect(() => {
-//     const a = getOrAssignAgent();
-//     agentRef.current = a;
-//     setAgent(a);
-//     sessionIdRef.current = loadSessionId();
-//   }, []);
+  const autoOpenFiredRef = useRef(false);
+  const backendTriggerFiredRef = useRef(false);
 
-//   // Detect mobile
-//   useEffect(() => {
-//     const check = () => setIsMobile(window.innerWidth < 640);
-//     check();
-//     window.addEventListener('resize', check);
-//     return () => window.removeEventListener('resize', check);
-//   }, []);
+  // Assign / restore this visitor's assistant
+  useEffect(() => {
+    const a = getOrAssignAgent();
+    agentRef.current = a;
+    setAgent(a);
+    sessionIdRef.current = loadSessionId();
+  }, []);
 
-//   // Listen for backend proactive trigger
-//   useEffect(() => {
-//     const handler = (e: Event) => {
-//       if (backendTriggerFiredRef.current) return;
+  // Detect mobile
+  useEffect(() => {
+    const check = () => setIsMobile(window.innerWidth < 640);
+    check();
+    window.addEventListener('resize', check);
+    return () => window.removeEventListener('resize', check);
+  }, []);
 
-//       const customEvent = e as CustomEvent<{ message: string; page: string }>;
-//       const { message } = customEvent.detail || {};
-//       if (!message) return;
+  // Listen for backend proactive trigger
+  useEffect(() => {
+    const handler = (e: Event) => {
+      if (backendTriggerFiredRef.current) return;
 
-//       backendTriggerFiredRef.current = true;
-//       setIsOpen(true);
-//       setHasAutoOpened(true);
+      const customEvent = e as CustomEvent<{ message: string; page: string }>;
+      const { message } = customEvent.detail || {};
+      if (!message) return;
 
-//       setMessages([
-//         {
-//           id: makeId(),
-//           role: 'agent',
-//           text: agentRef.current ? personalize(message, agentRef.current) : message,
-//           timestamp: Date.now(),
-//         },
-//       ]);
-//     };
+      backendTriggerFiredRef.current = true;
+      setIsOpen(true);
 
-//     window.addEventListener('bawdic:proactive-trigger', handler);
-//     return () => window.removeEventListener('bawdic:proactive-trigger', handler);
-//   }, []);
+      setMessages([
+        {
+          id: makeId(),
+          role: 'agent',
+          text: agentRef.current ? personalize(message, agentRef.current) : message,
+          timestamp: Date.now(),
+        },
+      ]);
+    };
 
-//   // Auto-open on Hot intent
-//   useEffect(() => {
-//     if (autoOpenFiredRef.current) return;
-//     if (backendTriggerFiredRef.current) return;
+    window.addEventListener('bawdic:proactive-trigger', handler);
+    return () => window.removeEventListener('bawdic:proactive-trigger', handler);
+  }, []);
 
-//     if (intent.score >= INTENT_THRESHOLD_FIRE) {
-//       autoOpenFiredRef.current = true;
+  // Auto-open on Hot intent
+  useEffect(() => {
+    if (autoOpenFiredRef.current) return;
+    if (backendTriggerFiredRef.current) return;
 
-//       setTimeout(() => {
-//         setIsOpen(true);
-//         setHasAutoOpened(true);
-//       }, isMaxIntent(intent.score) ? 300 : AUTO_OPEN_DELAY_MS);
-//     }
-//   }, [intent.score]);
+    if (intent.score >= INTENT_THRESHOLD_FIRE) {
+      autoOpenFiredRef.current = true;
 
-//   // Send handler
-//   const handleSend = async (text: string) => {
-//     const requestId = chatRequestIdRef.current;
-//     const userMsg: ChatMessage = {
-//       id: makeId(),
-//       role: 'user',
-//       text,
-//       timestamp: Date.now(),
-//     };
+      setTimeout(() => {
+        setIsOpen(true);
+      }, isMaxIntent(intent.score) ? 300 : AUTO_OPEN_DELAY_MS);
+    }
+  }, [intent.score]);
 
-//     const history = [...messages, userMsg];
-//     setMessages(history);
-//     setIsTyping(true);
+  useEffect(() => {
+    isOpenRef.current = isOpen;
+    if (isOpen) setHasUnread(false);
+    else if (byVisitorRef.current) launcherRef.current?.focus();
+  }, [isOpen]);
 
-//     try {
-//       const payload = history.map((m) => ({
-//         role: m.role === 'agent' ? 'assistant' : 'user',
-//         content: m.text,
-//       }));
+  const toggle = (open: boolean) => {
+    byVisitorRef.current = true;
+    setIsOpen(open);
+  };
 
-//       const res = await fetch('/api/chat', {
-//         method: 'POST',
-//         headers: { 'Content-Type': 'application/json' },
-//         body: JSON.stringify({
-//           messages: payload,
-//           visitorId,
-//           sessionId: sessionIdRef.current,
-//           intentScore: intent.score,
-//           page: pathname,
-//           agent: agent ? { id: agent.id, name: agent.name } : undefined,
-//         }),
-//       });
+  // Send handler
+  const handleSend = async (text: string) => {
+    const requestId = chatRequestIdRef.current;
+    const userMsg: ChatMessage = {
+      id: makeId(),
+      role: 'user',
+      text,
+      timestamp: Date.now(),
+    };
 
-//       const data = await res.json();
+    const history = [...messages, userMsg];
+    setMessages(history);
+    setIsTyping(true);
 
-//       if (!data.ok || !data.reply) {
-//         throw new Error(data.error || 'Agent reply failed');
-//       }
+    try {
+      const payload = history.map((m) => ({
+        role: m.role === 'agent' ? 'assistant' : 'user',
+        content: m.text,
+      }));
 
-//       if (requestId === chatRequestIdRef.current) {
-//         if (data.sessionId) {
-//           sessionIdRef.current = data.sessionId;
-//           saveSessionId(data.sessionId);
-//         }
-//         setMessages((prev) => [
-//           ...prev,
-//           { id: makeId(), role: 'agent', text: data.reply, timestamp: Date.now() },
-//         ]);
-//       }
-//     } catch (err) {
-//       console.error('Chat error:', err);
+      const res = await fetch('/api/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          messages: payload,
+          visitorId,
+          sessionId: sessionIdRef.current,
+          intentScore: intent.score,
+          page: pathname,
+          agent: agent ? { id: agent.id, name: agent.name } : undefined,
+        }),
+      });
 
-//       if (requestId !== chatRequestIdRef.current) return;
+      const data = await res.json();
 
-//       const errMsg = err instanceof Error ? err.message : '';
-//       const isConfigIssue = errMsg.includes('API key') || errMsg.includes('401');
+      if (!data.ok || !data.reply) {
+        throw new Error(data.error || 'Agent reply failed');
+      }
 
-//       setMessages((prev) => [
-//         ...prev,
-//         {
-//           id: makeId(),
-//           role: 'agent',
-//           text: isConfigIssue
-//             ? 'The agent is being set up. Please try again soon or email hello@bawdicsoft.com.'
-//             : "Sorry, I'm having a connection issue. Please try again in a moment.",
-//           timestamp: Date.now(),
-//         },
-//       ]);
-//     } finally {
-//       if (requestId === chatRequestIdRef.current) setIsTyping(false);
-//     }
-//   };
+      if (requestId === chatRequestIdRef.current) {
+        if (data.sessionId) {
+          sessionIdRef.current = data.sessionId;
+          saveSessionId(data.sessionId);
+        }
+        setMessages((prev) => [
+          ...prev,
+          { id: makeId(), role: 'agent', text: data.reply, timestamp: Date.now(), options: data.options },
+        ]);
+        if (!isOpenRef.current) setHasUnread(true);
+      }
+    } catch (err) {
+      console.error('Chat error:', err);
 
-//   const handleClear = () => {
-//     chatRequestIdRef.current += 1;
-//     // Start a fresh conversation on the backend too.
-//     sessionIdRef.current = null;
-//     saveSessionId(null);
-//     setMessages([]);
-//     setIsTyping(false);
-//   };
+      if (requestId !== chatRequestIdRef.current) return;
 
-//   return (
-//     <>
-//       <style>{`
-//         .bw-launch { position: fixed; right: 24px; bottom: 90px; z-index: 9998; width: 66px; height: 66px; padding: 0; cursor: pointer;
-//                      display: flex; align-items: center; justify-content: center; border-radius: 50%; background: #143B5E;
-//                      border: 3px solid #fff; box-shadow: 0 14px 32px rgba(11,21,48,.4); }
-//         .bw-launch > *, .bw-launch img { border-radius: 50% !important; }
-//         .bw-launch:focus-visible { outline: 2px solid #143B5E; outline-offset: 3px; }
-//         .bw-launch .bw-new { position: absolute; top: 0; right: 0; width: 14px; height: 14px; background: #fff; border: 3px solid #143B5E; }
-//       `}</style>
+      const errMsg = err instanceof Error ? err.message : '';
+      const isConfigIssue = errMsg.includes('API key') || errMsg.includes('401');
 
-//       {isOpen && agent && (
-//         <ChatWindow
-//           agent={agent}
-//           messages={messages}
-//           isTyping={isTyping}
-//           onSend={handleSend}
-//           onClear={handleClear}
-//           onClose={() => setIsOpen(false)}
-//           isMobile={isMobile}
-//         />
-//       )}
+      setMessages((prev) => [
+        ...prev,
+        {
+          id: makeId(),
+          role: 'agent',
+          text: isConfigIssue
+            ? 'The agent is being set up. Please try again soon or email hello@bawdicsoft.com.'
+            : "Sorry, I'm having a connection issue. Please try again in a moment.",
+          timestamp: Date.now(),
+        },
+      ]);
+    } finally {
+      if (requestId === chatRequestIdRef.current) setIsTyping(false);
+    }
+  };
 
-//       {!isOpen && agent && (
-//         <button type="button" className="bw-launch" onClick={() => setIsOpen(true)} aria-label={`Chat with ${agent.firstName}`}>
-//           <AgentAvatar agent={agent} size={60} />
-//           {!hasAutoOpened && <span className="bw-new" aria-hidden="true" />}
-//         </button>
-//       )}
+  const handleClear = () => {
+    chatRequestIdRef.current += 1;
+    // Start a fresh conversation on the backend too.
+    sessionIdRef.current = null;
+    saveSessionId(null);
+    setMessages([]);
+    setIsTyping(false);
+  };
 
-//       {/* Debug meta */}
-//       <span style={{ display: 'none' }} data-visitor-id={visitorId}>
-//         intent:{intent.score}
-//       </span>
-//     </>
-//   );
-// }
+  return (
+    <div className={`bw ${archivo.variable}`}>
+      {isOpen && agent && (
+        <ChatWindow
+          agent={agent}
+          messages={messages}
+          isTyping={isTyping}
+          onSend={handleSend}
+          onClear={handleClear}
+          onClose={() => toggle(false)}
+          isMobile={isMobile}
+          autoFocus={byVisitorRef.current}
+        />
+      )}
+
+      {!isOpen && agent && (
+        <button
+          ref={launcherRef}
+          type="button"
+          className="bw-launch"
+          onClick={() => toggle(true)}
+          aria-label={`Ask ${agent.firstName}, AI assistant${hasUnread ? ' (new reply)' : ''}`}
+        >
+          <span className="bw-launch-face">
+            <AgentAvatar agent={agent} size={40} />
+            <span className="bw-launch-text">
+              <strong>Ask {agent.firstName}</strong>
+              {/* <small>AI assistant</small> */}
+            </span>
+          </span>
+          <span className="bw-fold" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8">
+              <path d="M3 3.5h14v10H9L5 17v-3.5H3z" />
+            </svg>
+          </span>
+          {hasUnread && <span className="bw-unread" aria-hidden="true" />}
+        </button>
+      )}
+
+      {/* Debug meta */}
+      <span style={{ display: 'none' }} data-visitor-id={visitorId}>
+        intent:{intent.score}
+      </span>
+    </div>
+  );
+}
