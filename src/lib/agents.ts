@@ -14,7 +14,7 @@ export const AGENTS: Agent[] = [
   { id: 'sophia', name: 'Sophia Carter', firstName: 'Sophia', avatar: '/Sophia.jpg', color: '#2563EB' },
   { id: 'leah',   name: 'Leah Morgan',   firstName: 'Leah',   avatar: '/Leah.jpg',   color: '#DB2777' },
   { id: 'adil',   name: 'Adil Khan',     firstName: 'Adil',   avatar: '/Adil.jpg',   color: '#0D9488' },
-  { id: 'daniel', name: 'Daniel Reed',   firstName: 'Daniel', avatar: '/Daniel.png', color: '#7C3AED' },
+  { id: 'daniel', name: 'Daniel Reed',   firstName: 'Daniel', avatar: '/Daniel.jpg', color: '#7C3AED' },
   { id: 'ayesha', name: 'Ayesha Malik',  firstName: 'Ayesha', avatar: '/Ayesha.jpg', color: '#EA580C' },
   { id: 'omar',   name: 'Omar Hassan',   firstName: 'Omar',   avatar: '/Omar.jpg',   color: '#4F46E5' },
 ];
